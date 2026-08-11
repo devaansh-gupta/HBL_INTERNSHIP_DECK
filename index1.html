@@ -1,0 +1,3369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Strategic Assessment of Biotech Diversification — HBL Engineering | Devaansh Gupta</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Manrope:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --bg: #070d19;
+            --bg2: #0b1424;
+            --panel: rgba(255, 255, 255, .035);
+            --panel2: rgba(255, 255, 255, .06);
+            --line: rgba(255, 255, 255, .10);
+            --line-soft: rgba(255, 255, 255, .06);
+            --gold: #c9a24b;
+            --gold-2: #e8cf8f;
+            --gold-dim: rgba(201, 162, 75, .35);
+            --ink: #eef1f7;
+            --muted: #94a1b8;
+            --faint: #6b7891;
+            --green: #7fd6a4;
+            --red: #e08484;
+            --amber: #e5c06b;
+            --serif: 'Playfair Display', serif;
+            --sans: 'Manrope', sans-serif;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--ink);
+            font-family: var(--sans);
+            overflow: hidden;
+            -webkit-font-smoothing: antialiased
+        }
+
+        /* ---- elegant thin scrollbars everywhere ---- */
+        ::-webkit-scrollbar {
+            width: 5px;
+            height: 5px
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(201, 162, 75, .28);
+            border-radius: 4px
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(201, 162, 75, .5)
+        }
+
+        * {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(201, 162, 75, .28) transparent
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            background: radial-gradient(1100px 600px at 85% -10%, rgba(201, 162, 75, .10), transparent 60%),
+                radial-gradient(900px 700px at -10% 110%, rgba(46, 84, 160, .14), transparent 60%),
+                radial-gradient(700px 500px at 50% 120%, rgba(201, 162, 75, .05), transparent 60%)
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            opacity: .5;
+            background-image: linear-gradient(rgba(255, 255, 255, .022) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, .022) 1px, transparent 1px);
+            background-size: 72px 72px;
+            mask-image: radial-gradient(ellipse at center, black 30%, transparent 85%)
+        }
+
+        /* ---------- progress + HUD ---------- */
+        .progress {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            z-index: 60;
+            background: rgba(255, 255, 255, .06)
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: linear-gradient(90deg, var(--gold), var(--gold-2));
+            transition: width .5s cubic-bezier(.4, 0, .2, 1);
+            box-shadow: 0 0 12px rgba(201, 162, 75, .6)
+        }
+
+        .hud {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 55;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 34px;
+            font-size: 11px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--faint);
+            background: linear-gradient(180deg, transparent, rgba(5, 9, 17, .85) 45%)
+        }
+
+        .hud .brand {
+            display: flex;
+            gap: 14px;
+            align-items: center
+        }
+
+        .hud .brand b {
+            color: var(--gold);
+            font-weight: 700
+        }
+
+        .hud .nav {
+            display: flex;
+            gap: 10px;
+            align-items: center
+        }
+
+        .hbtn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .03);
+            color: var(--ink);
+            cursor: pointer;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .25s;
+            font-family: var(--sans)
+        }
+
+        .hbtn:hover {
+            border-color: var(--gold);
+            color: var(--gold-2);
+            background: rgba(201, 162, 75, .08);
+            transform: translateY(-2px)
+        }
+
+        .counter {
+            font-family: var(--serif);
+            font-size: 15px;
+            letter-spacing: .08em;
+            color: var(--muted);
+            min-width: 86px;
+            text-align: center
+        }
+
+        .counter b {
+            color: var(--gold-2);
+            font-size: 19px
+        }
+
+        .menu-btn {
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, .03);
+            color: var(--muted);
+            border-radius: 20px;
+            padding: 9px 18px;
+            cursor: pointer;
+            font-size: 10px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            transition: all .25s;
+            font-family: var(--sans)
+        }
+
+        .menu-btn:hover {
+            color: var(--gold-2);
+            border-color: var(--gold)
+        }
+
+        /* ---------- index overlay ---------- */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 70;
+            background: rgba(4, 8, 15, .94);
+            backdrop-filter: blur(14px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity .35s
+        }
+
+        .overlay.open {
+            opacity: 1;
+            pointer-events: auto
+        }
+
+        .idx {
+            width: min(760px, 90vw);
+            max-height: 78vh;
+            overflow: auto;
+            padding: 10px 14px 10px 6px;
+            overscroll-behavior: contain
+        }
+
+        .idx h3 {
+            font-family: var(--serif);
+            font-size: 26px;
+            margin-bottom: 20px;
+            color: var(--gold-2);
+            font-weight: 500
+        }
+
+        .idx-item {
+            display: flex;
+            gap: 18px;
+            align-items: baseline;
+            padding: 11px 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: background .2s;
+            border-bottom: 1px solid var(--line-soft)
+        }
+
+        .idx-item:hover {
+            background: rgba(201, 162, 75, .08)
+        }
+
+        .idx-item .n {
+            font-family: var(--serif);
+            color: var(--gold);
+            font-size: 14px;
+            min-width: 34px
+        }
+
+        .idx-item .t {
+            font-size: 14.5px;
+            color: var(--ink);
+            font-weight: 500
+        }
+
+        .idx-item .s {
+            margin-left: auto;
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--faint)
+        }
+
+        .idx-close {
+            position: absolute;
+            top: 26px;
+            right: 36px;
+            font-size: 24px;
+            color: var(--muted);
+            cursor: pointer;
+            background: none;
+            border: none
+        }
+
+        /* ---------- slides ---------- */
+        .deck {
+            position: fixed;
+            inset: 0;
+            z-index: 1
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(26px);
+            transition: opacity .65s ease, transform .65s ease, visibility .65s
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0)
+        }
+
+        .inner {
+            width: min(1240px, 94vw);
+            max-height: calc(100vh - 96px);
+            overflow: auto;
+            overscroll-behavior: contain;
+            padding: 52px 12px 26px;
+            scrollbar-width: thin
+        }
+
+        .a {
+            opacity: 0;
+            transform: translateY(22px)
+        }
+
+        .slide.active .a {
+            animation: rise .8s cubic-bezier(.2, .7, .3, 1) forwards;
+            animation-delay: var(--d, 0s)
+        }
+
+        @keyframes rise {
+            to {
+                opacity: 1;
+                transform: translateY(0)
+            }
+        }
+
+        /* typography */
+        .kicker {
+            font-size: 10.5px;
+            letter-spacing: .32em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 14px
+        }
+
+        .kicker::before {
+            content: '';
+            width: 34px;
+            height: 1px;
+            background: var(--gold)
+        }
+
+        .h-serif {
+            font-family: var(--serif);
+            font-weight: 500;
+            line-height: 1.15;
+            color: var(--ink)
+        }
+
+        .h-xl {
+            font-size: clamp(32px, 4.1vw, 54px)
+        }
+
+        .h-lg {
+            font-size: clamp(28px, 3.1vw, 40px)
+        }
+
+        .h-md {
+            font-size: clamp(22px, 2.4vw, 30px)
+        }
+
+        .gold {
+            color: var(--gold-2)
+        }
+
+        .it {
+            font-style: italic
+        }
+
+        .lead {
+            font-size: 15px;
+            line-height: 1.75;
+            color: var(--muted)
+        }
+
+        .small {
+            font-size: 13px;
+            line-height: 1.7;
+            color: var(--muted)
+        }
+
+        .tiny {
+            font-size: 10.5px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--faint)
+        }
+
+        .rule {
+            height: 1px;
+            background: linear-gradient(90deg, var(--gold-dim), transparent);
+            margin: 20px 0
+        }
+
+        .chapno {
+            position: absolute;
+            top: 24px;
+            right: 44px;
+            font-family: var(--serif);
+            font-size: 13px;
+            color: var(--faint);
+            letter-spacing: .2em;
+            z-index: 2
+        }
+
+        .chapno b {
+            color: var(--gold)
+        }
+
+        /* cards & grids */
+        .card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 22px;
+            position: relative;
+            overflow: hidden
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(232, 207, 143, .4), transparent)
+        }
+
+        .card.gold-top::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 22px;
+            width: 44px;
+            height: 2px;
+            background: var(--gold)
+        }
+
+        .grid {
+            display: grid;
+            gap: 14px
+        }
+
+        .g2 {
+            grid-template-columns: 1fr 1fr
+        }
+
+        .g3 {
+            grid-template-columns: repeat(3, 1fr)
+        }
+
+        .g4 {
+            grid-template-columns: repeat(4, 1fr)
+        }
+
+        .g21 {
+            grid-template-columns: 1.25fr .9fr
+        }
+
+        .g12 {
+            grid-template-columns: .9fr 1.25fr
+        }
+
+        .card h4 {
+            font-family: var(--serif);
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--ink)
+        }
+
+        .card .num-tag {
+            font-family: var(--serif);
+            font-size: 14px;
+            color: var(--gold);
+            letter-spacing: .1em
+        }
+
+        .card p {
+            font-size: 12.5px;
+            line-height: 1.68;
+            color: var(--muted)
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid var(--line);
+            border-radius: 100px;
+            padding: 6px 14px;
+            font-size: 11.5px;
+            letter-spacing: .05em;
+            color: var(--muted);
+            background: rgba(255, 255, 255, .02)
+        }
+
+        .pill i {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex: none;
+            font-style: normal
+        }
+
+        .quote {
+            font-family: var(--serif);
+            font-size: clamp(19px, 2.2vw, 27px);
+            line-height: 1.5;
+            font-weight: 400;
+            color: var(--ink);
+            font-style: italic
+        }
+
+        .quote .hl {
+            color: var(--gold-2);
+            font-style: normal
+        }
+
+        .stat {
+            font-family: var(--serif);
+            font-size: clamp(40px, 4.4vw, 64px);
+            color: var(--gold-2);
+            font-weight: 500;
+            line-height: 1
+        }
+
+        .stat-lab {
+            font-size: 10.5px;
+            letter-spacing: .22em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-top: 10px
+        }
+
+        .badge {
+            display: inline-block;
+            font-size: 9.5px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            padding: 5px 11px;
+            border-radius: 100px;
+            font-weight: 700;
+            white-space: nowrap
+        }
+
+        .b-gold {
+            background: rgba(201, 162, 75, .14);
+            color: var(--gold-2);
+            border: 1px solid rgba(201, 162, 75, .4)
+        }
+
+        .b-green {
+            background: rgba(127, 214, 164, .1);
+            color: var(--green);
+            border: 1px solid rgba(127, 214, 164, .3)
+        }
+
+        .b-red {
+            background: rgba(224, 132, 132, .09);
+            color: var(--red);
+            border: 1px solid rgba(224, 132, 132, .3)
+        }
+
+        .b-amber {
+            background: rgba(229, 192, 107, .1);
+            color: var(--amber);
+            border: 1px solid rgba(229, 192, 107, .3)
+        }
+
+        ul.check {
+            list-style: none
+        }
+
+        ul.check li {
+            position: relative;
+            padding-left: 24px;
+            margin-bottom: 10px;
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--muted)
+        }
+
+        ul.check li::before {
+            content: '';
+            position: absolute;
+            left: 2px;
+            top: 6px;
+            width: 8px;
+            height: 8px;
+            border: 1px solid var(--gold);
+            transform: rotate(45deg)
+        }
+
+        ul.check li b {
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        /* ============ TITLE ============ */
+        .title-wrap {
+            text-align: center;
+            max-width: 980px
+        }
+
+        .crest {
+            width: 54px;
+            height: 54px;
+            margin: 0 auto 20px;
+            border: 1px solid var(--gold-dim);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative
+        }
+
+        .crest::before {
+            content: '';
+            position: absolute;
+            inset: 5px;
+            border: 1px solid rgba(201, 162, 75, .22);
+            border-radius: 50%;
+            animation: spin 14s linear infinite
+        }
+
+        .crest span {
+            font-family: var(--serif);
+            font-size: 18px;
+            color: var(--gold-2);
+            letter-spacing: .06em
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg)
+            }
+        }
+
+        .title-meta {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 8px 28px;
+            margin-top: 22px;
+            font-size: 11.5px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        .title-meta span {
+            display: flex;
+            align-items: center;
+            gap: 10px
+        }
+
+        .title-meta span::before {
+            content: '◆';
+            font-size: 7px;
+            color: var(--gold)
+        }
+
+        .orbit {
+            position: absolute;
+            border: 1px solid rgba(201, 162, 75, .12);
+            border-radius: 50%;
+            pointer-events: none
+        }
+
+        .hint {
+            position: absolute;
+            bottom: 66px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 10.5px;
+            letter-spacing: .3em;
+            text-transform: uppercase;
+            color: var(--faint);
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            animation: pulse-h 2.4s ease-in-out infinite;
+            white-space: nowrap
+        }
+
+        @keyframes pulse-h {
+
+            0%,
+            100% {
+                opacity: .45
+            }
+
+            50% {
+                opacity: 1
+            }
+        }
+
+        @media (max-height:800px) {
+            .hint {
+                display: none
+            }
+
+            .inner {
+                padding-top: 44px
+            }
+        }
+
+        /* ============ WORKFLOW ============ */
+        .wf {
+            display: flex;
+            flex-direction: column;
+            margin-top: 6px
+        }
+
+        .wf-row {
+            display: grid;
+            grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr;
+            align-items: stretch
+        }
+
+        .gc1 {
+            grid-column: 1
+        }
+
+        .gc2 {
+            grid-column: 2
+        }
+
+        .gc3 {
+            grid-column: 3
+        }
+
+        .gc4 {
+            grid-column: 4
+        }
+
+        .gc5 {
+            grid-column: 5
+        }
+
+        .gc6 {
+            grid-column: 6
+        }
+
+        .gc7 {
+            grid-column: 7
+        }
+
+        .gc13 {
+            grid-column: 1/3
+        }
+
+        .wf-node {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 15px 16px 13px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-height: 172px
+        }
+
+        .wf-node::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 15px;
+            width: 32px;
+            height: 2px;
+            background: var(--gold)
+        }
+
+        .wf-node .n {
+            font-family: var(--serif);
+            font-size: 11.5px;
+            color: var(--gold);
+            letter-spacing: .18em
+        }
+
+        .wf-node h5 {
+            font-family: var(--serif);
+            font-size: 16px;
+            font-weight: 600;
+            margin: 6px 0 5px;
+            color: var(--ink);
+            line-height: 1.3
+        }
+
+        .wf-node p {
+            font-size: 11px;
+            line-height: 1.55;
+            color: var(--faint)
+        }
+
+        .wf-out {
+            margin-top: auto;
+            padding-top: 8px;
+            border-top: 1px dashed rgba(201, 162, 75, .3);
+            font-size: 9px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--gold);
+            opacity: .9
+        }
+
+        .wf-node.pulse {
+            border-color: rgba(201, 162, 75, .45);
+            box-shadow: 0 0 24px rgba(201, 162, 75, .08)
+        }
+
+        .wf-line {
+            position: relative;
+            display: flex;
+            align-items: center
+        }
+
+        .wf-line::before {
+            content: '';
+            height: 1px;
+            width: 100%;
+            background: linear-gradient(90deg, var(--gold-dim), rgba(201, 162, 75, .55));
+            transform: scaleX(0);
+            transform-origin: left
+        }
+
+        .wf-line.rl::before {
+            transform-origin: right
+        }
+
+        .wf-line::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 50%;
+            width: 7px;
+            height: 7px;
+            margin-top: -3.5px;
+            border-radius: 50%;
+            background: var(--gold-2);
+            box-shadow: 0 0 10px var(--gold);
+            opacity: 0
+        }
+
+        .slide.active .wf-line::before {
+            animation: draw .5s ease forwards;
+            animation-delay: var(--d, 0s)
+        }
+
+        .slide.active .wf-line::after {
+            animation: travel 2.8s linear infinite;
+            animation-delay: calc(var(--d, 0s) + 1.6s)
+        }
+
+        .slide.active .wf-line.rl::after {
+            animation-name: travelR
+        }
+
+        @keyframes draw {
+            to {
+                transform: scaleX(1)
+            }
+        }
+
+        @keyframes travel {
+            0% {
+                left: 0;
+                opacity: 0
+            }
+
+            8% {
+                opacity: 1
+            }
+
+            88% {
+                opacity: 1
+            }
+
+            100% {
+                left: calc(100% - 7px);
+                opacity: 0
+            }
+        }
+
+        @keyframes travelR {
+            0% {
+                left: calc(100% - 7px);
+                opacity: 0
+            }
+
+            8% {
+                opacity: 1
+            }
+
+            88% {
+                opacity: 1
+            }
+
+            100% {
+                left: 0;
+                opacity: 0
+            }
+        }
+
+        .wf-mid {
+            display: grid;
+            grid-template-columns: 1fr 40px 1fr 40px 1fr 40px 1fr;
+            height: 76px
+        }
+
+        .wf-vline {
+            grid-column: 7;
+            justify-self: center;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(180deg, rgba(201, 162, 75, .55), rgba(201, 162, 75, .25));
+            transform: scaleY(0);
+            transform-origin: top
+        }
+
+        .slide.active .wf-vline {
+            animation: drawV .5s ease forwards;
+            animation-delay: 1.3s
+        }
+
+        @keyframes drawV {
+            to {
+                transform: scaleY(1)
+            }
+        }
+
+        .wf-spine {
+            grid-column: 1/8;
+            grid-row: 1;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center
+        }
+
+        .wf-spine::before {
+            content: '';
+            position: absolute;
+            left: 1%;
+            right: 1%;
+            top: 50%;
+            height: 1px;
+            background: repeating-linear-gradient(90deg, rgba(201, 162, 75, .45) 0 7px, transparent 7px 14px);
+            animation: dash 1.1s linear infinite
+        }
+
+        @keyframes dash {
+            to {
+                background-position: 14px 0
+            }
+        }
+
+        .spine-lab {
+            position: relative;
+            background: var(--bg);
+            border: 1px solid var(--gold-dim);
+            color: var(--gold-2);
+            border-radius: 100px;
+            padding: 7px 18px;
+            font-size: 9.5px;
+            letter-spacing: .2em;
+            text-transform: uppercase;
+            text-align: center
+        }
+
+        .wf-node,
+        .wf-loop,
+        .wf-outcome {
+            opacity: 0;
+            transform: translateY(16px)
+        }
+
+        .slide.active .wf-node,
+        .slide.active .wf-loop,
+        .slide.active .wf-outcome {
+            animation: rise .7s cubic-bezier(.2, .7, .3, 1) forwards;
+            animation-delay: var(--d, 0s)
+        }
+
+        .wf-outcome {
+            grid-column: 1/3;
+            border: 1px dashed rgba(201, 162, 75, .4);
+            border-radius: 14px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 14px 18px;
+            background: rgba(201, 162, 75, .04)
+        }
+
+        .wf-outcome .sym {
+            font-family: var(--serif);
+            font-size: 20px;
+            color: var(--gold)
+        }
+
+        .wf-outcome .lab {
+            font-size: 9.5px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--faint);
+            margin-top: 5px;
+            line-height: 1.7
+        }
+
+        .wf-outcome .lab b {
+            color: var(--gold-2)
+        }
+
+        .replay {
+            margin-top: 18px;
+            display: inline-flex;
+            gap: 10px;
+            align-items: center;
+            font-size: 10.5px;
+            letter-spacing: .24em;
+            text-transform: uppercase;
+            color: var(--gold);
+            background: none;
+            border: 1px solid var(--gold-dim);
+            border-radius: 100px;
+            padding: 9px 20px;
+            cursor: pointer;
+            transition: all .25s;
+            font-family: var(--sans)
+        }
+
+        .replay:hover {
+            background: rgba(201, 162, 75, .1)
+        }
+
+        /* ============ GATES ============ */
+        .gates {
+            display: flex;
+            flex-direction: column;
+            gap: 12px
+        }
+
+        .gate {
+            position: relative;
+            padding: 15px 22px;
+            border: 1px solid var(--line);
+            border-left: 2px solid var(--gold);
+            background: linear-gradient(90deg, rgba(201, 162, 75, .06), rgba(255, 255, 255, .02) 45%, transparent);
+            display: flex;
+            gap: 18px;
+            align-items: center;
+            border-radius: 4px 14px 14px 4px
+        }
+
+        .gate:nth-child(1) {
+            width: 100%
+        }
+
+        .gate:nth-child(2) {
+            width: 93%
+        }
+
+        .gate:nth-child(3) {
+            width: 86%
+        }
+
+        .gate:nth-child(4) {
+            width: 79%
+        }
+
+        .gate .gno {
+            font-family: var(--serif);
+            color: var(--gold);
+            font-size: 15px;
+            min-width: 58px
+        }
+
+        .gate .gt {
+            font-weight: 700;
+            font-size: 13.5px;
+            letter-spacing: .04em
+        }
+
+        .gate .gd {
+            font-size: 11.5px;
+            color: var(--faint);
+            margin-top: 3px
+        }
+
+        .gate.survive {
+            border-color: rgba(201, 162, 75, .55);
+            background: linear-gradient(90deg, rgba(201, 162, 75, .15), rgba(201, 162, 75, .03))
+        }
+
+        .elim-item {
+            display: flex;
+            gap: 14px;
+            align-items: flex-start;
+            padding: 13px 16px;
+            border: 1px solid var(--line-soft);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .02);
+            margin-bottom: 10px
+        }
+
+        .elim-item .x {
+            color: var(--red);
+            font-size: 15px;
+            line-height: 1.35
+        }
+
+        .elim-item b {
+            font-size: 13px;
+            color: var(--ink);
+            display: block;
+            margin-bottom: 3px
+        }
+
+        .elim-item p {
+            font-size: 11.5px;
+            color: var(--faint);
+            line-height: 1.55
+        }
+
+        .elim-item .tag {
+            margin-left: auto;
+            flex: none;
+            align-self: center
+        }
+
+        /* ============ VALUE CHAIN ============ */
+        .chain {
+            display: flex;
+            align-items: stretch;
+            gap: 0;
+            margin: 10px 0 6px
+        }
+
+        .chain-step {
+            flex: 1;
+            background: var(--panel);
+            border: 1px solid var(--line);
+            padding: 15px 13px;
+            position: relative;
+            text-align: center
+        }
+
+        .chain-step:first-child {
+            border-radius: 14px 0 0 14px
+        }
+
+        .chain-step:last-child {
+            border-radius: 0 14px 14px 0
+        }
+
+        .chain-step .ic {
+            font-size: 19px;
+            margin-bottom: 8px
+        }
+
+        .chain-step h6 {
+            font-size: 11px;
+            letter-spacing: .07em;
+            text-transform: uppercase;
+            color: var(--ink);
+            font-weight: 700;
+            line-height: 1.4
+        }
+
+        .chain-step p {
+            font-size: 10px;
+            color: var(--faint);
+            margin-top: 6px;
+            line-height: 1.5
+        }
+
+        .chain-step.hot {
+            background: rgba(201, 162, 75, .09);
+            border-color: rgba(201, 162, 75, .4)
+        }
+
+        .chain-step.hot h6 {
+            color: var(--gold-2)
+        }
+
+        .eng-bar {
+            margin-top: 14px;
+            height: 7px;
+            border-radius: 10px;
+            background: linear-gradient(90deg, rgba(255, 255, 255, .07), rgba(201, 162, 75, .25) 45%, rgba(201, 162, 75, .85));
+            position: relative;
+            overflow: hidden
+        }
+
+        .eng-bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .35), transparent);
+            transform: translateX(-100%);
+            animation: shimmer 3.2s ease-in-out infinite
+        }
+
+        @keyframes shimmer {
+
+            60%,
+            100% {
+                transform: translateX(100%)
+            }
+        }
+
+        .eng-labels {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 8px;
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--faint)
+        }
+
+        .eng-labels b {
+            color: var(--gold-2)
+        }
+
+        /* ============ MARKET ============ */
+        .traj {
+            display: flex;
+            align-items: flex-end;
+            gap: 26px;
+            padding: 14px 0 6px
+        }
+
+        .traj-pt {
+            flex: 1;
+            text-align: center
+        }
+
+        .traj-bar {
+            width: 100%;
+            border-radius: 10px 10px 4px 4px;
+            background: linear-gradient(180deg, rgba(201, 162, 75, .5), rgba(201, 162, 75, .1));
+            transform-origin: bottom;
+            transform: scaleY(0)
+        }
+
+        .slide.active .traj-bar {
+            animation: grow 1.1s cubic-bezier(.2, .7, .3, 1) forwards;
+            animation-delay: var(--d, 0s)
+        }
+
+        @keyframes grow {
+            to {
+                transform: scaleY(1)
+            }
+        }
+
+        .traj-val {
+            font-family: var(--serif);
+            font-size: clamp(19px, 2.1vw, 28px);
+            color: var(--gold-2);
+            margin-bottom: 10px
+        }
+
+        .traj-yr {
+            margin-top: 12px;
+            font-size: 10.5px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--muted)
+        }
+
+        /* ============ STAGES GRID ============ */
+        .stage-grid {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 8px
+        }
+
+        .stage {
+            border: 1px solid var(--line-soft);
+            border-radius: 10px;
+            padding: 10px 12px;
+            background: rgba(255, 255, 255, .02);
+            display: flex;
+            gap: 10px;
+            align-items: baseline
+        }
+
+        .stage b {
+            font-family: var(--serif);
+            color: var(--gold);
+            font-size: 13px;
+            min-width: 20px
+        }
+
+        .stage span {
+            font-size: 11px;
+            color: var(--muted)
+        }
+
+        /* ============ PORTER ============ */
+        .porter {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr 1fr;
+            gap: 14px
+        }
+
+        .p-center {
+            grid-column: 2;
+            grid-row: 1/3;
+            background: linear-gradient(160deg, rgba(201, 162, 75, .14), rgba(201, 162, 75, .04));
+            border: 1px solid rgba(201, 162, 75, .45);
+            border-radius: 16px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: center
+        }
+
+        .p-card {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 15px 17px
+        }
+
+        .p-card h6 {
+            font-size: 11.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink);
+            margin-bottom: 7px;
+            font-weight: 700
+        }
+
+        .p-card p {
+            font-size: 11px;
+            color: var(--faint);
+            line-height: 1.6
+        }
+
+        .p-card .badge {
+            margin-bottom: 9px
+        }
+
+        .p-rival {
+            grid-column: 1/4
+        }
+
+        /* ============ BARS ============ */
+        .sbar {
+            margin-bottom: 20px
+        }
+
+        .sbar-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 9px;
+            gap: 12px
+        }
+
+        .sbar-top .nm {
+            font-family: var(--serif);
+            font-size: 16.5px;
+            color: var(--ink)
+        }
+
+        .sbar-top .rk {
+            font-size: 10px;
+            letter-spacing: .18em;
+            text-transform: uppercase;
+            color: var(--gold);
+            white-space: nowrap
+        }
+
+        .track {
+            height: 12px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, .05);
+            overflow: hidden;
+            border: 1px solid var(--line-soft)
+        }
+
+        .fill {
+            height: 100%;
+            border-radius: 10px;
+            width: 0;
+            background: linear-gradient(90deg, #8a6a25, var(--gold), var(--gold-2))
+        }
+
+        .fill.silver {
+            background: linear-gradient(90deg, #5c6577, #98a2b5)
+        }
+
+        .fill.grey {
+            background: rgba(255, 255, 255, .14)
+        }
+
+        .slide.active .fill {
+            animation: fillW 1.4s cubic-bezier(.2, .7, .3, 1) forwards;
+            animation-delay: var(--d, 0s)
+        }
+
+        @keyframes fillW {
+            to {
+                width: var(--w)
+            }
+        }
+
+        .wchip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 9px 14px;
+            border: 1px solid var(--line-soft);
+            border-radius: 10px;
+            margin-bottom: 8px;
+            background: rgba(255, 255, 255, .02)
+        }
+
+        .wchip .cn {
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+        .wchip .cv {
+            font-family: var(--serif);
+            color: var(--gold-2);
+            font-size: 16px
+        }
+
+        .trow {
+            margin-bottom: 16px
+        }
+
+        .trow .tn {
+            font-size: 11.5px;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--ink);
+            font-weight: 700;
+            margin-bottom: 8px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap
+        }
+
+        .mini-track {
+            height: 9px;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, .05);
+            margin-bottom: 6px;
+            overflow: hidden
+        }
+
+        .mini-fill {
+            height: 100%;
+            border-radius: 8px;
+            width: 0
+        }
+
+        .slide.active .mini-fill {
+            animation: fillW 1.3s cubic-bezier(.2, .7, .3, 1) forwards;
+            animation-delay: var(--d, 0s)
+        }
+
+        .mf-t {
+            background: linear-gradient(90deg, rgba(201, 162, 75, .9), var(--gold-2))
+        }
+
+        .mf-s {
+            background: linear-gradient(90deg, rgba(152, 162, 181, .85), #c3ccdd)
+        }
+
+        .mf-o {
+            background: linear-gradient(90deg, #7a8296, #a9b2c4)
+        }
+
+        .leg {
+            display: flex;
+            gap: 20px;
+            font-size: 10px;
+            letter-spacing: .14em;
+            text-transform: uppercase;
+            color: var(--faint);
+            margin-top: 4px
+        }
+
+        .leg i {
+            display: inline-block;
+            width: 14px;
+            height: 8px;
+            border-radius: 4px;
+            margin-right: 7px;
+            font-style: normal
+        }
+
+        /* matrix */
+        .mtx {
+            width: 100%;
+            border-collapse: collapse
+        }
+
+        .mtx th {
+            font-size: 10px;
+            letter-spacing: .16em;
+            text-transform: uppercase;
+            color: var(--faint);
+            font-weight: 600;
+            padding: 10px 8px;
+            text-align: center;
+            border-bottom: 1px solid var(--line)
+        }
+
+        .mtx th:first-child {
+            text-align: left
+        }
+
+        .mtx td {
+            padding: 11px 8px;
+            text-align: center;
+            border-bottom: 1px solid var(--line-soft);
+            font-size: 12.5px;
+            color: var(--muted)
+        }
+
+        .mtx td:first-child {
+            text-align: left;
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .dots {
+            display: inline-flex;
+            gap: 4px
+        }
+
+        .dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, .12)
+        }
+
+        .dot.on {
+            background: var(--gold);
+            box-shadow: 0 0 6px rgba(201, 162, 75, .5)
+        }
+
+        .dot.on.s {
+            background: #98a2b5;
+            box-shadow: none
+        }
+
+        /* roadmap */
+        .road {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            position: relative;
+            margin-top: 12px
+        }
+
+        .road::before {
+            content: '';
+            position: absolute;
+            top: 33px;
+            left: 5%;
+            right: 5%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold-dim) 15%, var(--gold-dim) 85%, transparent)
+        }
+
+        .rphase {
+            background: var(--panel);
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            position: relative
+        }
+
+        .rphase .rp-dot {
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--bg);
+            border: 2px solid var(--gold);
+            margin-bottom: 14px;
+            position: relative;
+            z-index: 1;
+            box-shadow: 0 0 0 5px rgba(201, 162, 75, .12)
+        }
+
+        .rphase .rp-n {
+            font-size: 10px;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700
+        }
+
+        .rphase h5 {
+            font-family: var(--serif);
+            font-size: 17.5px;
+            margin: 8px 0 10px;
+            color: var(--ink);
+            font-weight: 600
+        }
+
+        .rphase ul {
+            list-style: none
+        }
+
+        .rphase li {
+            font-size: 11.5px;
+            color: var(--muted);
+            line-height: 1.6;
+            padding-left: 16px;
+            position: relative;
+            margin-bottom: 6px
+        }
+
+        .rphase li::before {
+            content: '—';
+            position: absolute;
+            left: 0;
+            color: var(--gold)
+        }
+
+        .foot-note {
+            font-size: 10.5px;
+            color: var(--faint);
+            letter-spacing: .04em;
+            margin-top: 14px;
+            font-style: italic
+        }
+
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 9px
+        }
+
+        .kpi {
+            border: 1px solid var(--line-soft);
+            border-radius: 10px;
+            padding: 10px 13px;
+            font-size: 11px;
+            color: var(--muted);
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: rgba(255, 255, 255, .02)
+        }
+
+        .kpi i {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex: none;
+            font-style: normal
+        }
+
+        .cluster {
+            border: 1px solid var(--line);
+            background: var(--panel);
+            border-radius: 13px;
+            padding: 13px 15px;
+            transition: all .3s
+        }
+
+        .cluster:hover {
+            border-color: rgba(201, 162, 75, .45);
+            transform: translateY(-3px)
+        }
+
+        .cluster .cn {
+            font-family: var(--serif);
+            font-size: 12.5px;
+            color: var(--gold);
+            margin-bottom: 4px
+        }
+
+        .cluster h6 {
+            font-size: 12.5px;
+            color: var(--ink);
+            font-weight: 700;
+            line-height: 1.35;
+            margin-bottom: 4px
+        }
+
+        .cluster p {
+            font-size: 10.5px;
+            color: var(--faint);
+            line-height: 1.5
+        }
+
+        .theme {
+            border: 1px solid var(--line);
+            border-radius: 16px;
+            padding: 20px;
+            background: var(--panel)
+        }
+
+        .theme.win {
+            border-color: rgba(201, 162, 75, .55);
+            background: linear-gradient(165deg, rgba(201, 162, 75, .12), rgba(201, 162, 75, .03))
+        }
+
+        .theme .tl {
+            font-size: 10px;
+            letter-spacing: .26em;
+            text-transform: uppercase;
+            color: var(--gold);
+            font-weight: 700
+        }
+
+        .theme h5 {
+            font-family: var(--serif);
+            font-size: 18px;
+            margin: 9px 0 8px;
+            color: var(--ink);
+            font-weight: 600;
+            line-height: 1.3
+        }
+
+        .theme p {
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.65
+        }
+
+        .theme .verdict {
+            margin-top: 13px;
+            font-size: 11px;
+            padding-top: 11px;
+            border-top: 1px solid var(--line-soft)
+        }
+
+        .cap {
+            border: 1px solid var(--line);
+            border-radius: 14px;
+            padding: 16px 18px;
+            background: var(--panel);
+            position: relative;
+            overflow: hidden
+        }
+
+        .cap .cn {
+            font-family: var(--serif);
+            font-size: 24px;
+            color: rgba(201, 162, 75, .4);
+            position: absolute;
+            top: 10px;
+            right: 14px
+        }
+
+        .cap h6 {
+            font-size: 13px;
+            color: var(--gold-2);
+            font-weight: 700;
+            margin-bottom: 6px;
+            padding-right: 32px
+        }
+
+        .cap p {
+            font-size: 11px;
+            color: var(--faint);
+            line-height: 1.6
+        }
+
+        .tl-strip {
+            display: flex;
+            gap: 0;
+            margin-top: 8px
+        }
+
+        .tl-item {
+            flex: 1;
+            text-align: center;
+            padding: 12px 6px;
+            border: 1px solid var(--line-soft);
+            border-left: none;
+            position: relative;
+            background: rgba(255, 255, 255, .015)
+        }
+
+        .tl-item:first-child {
+            border-left: 1px solid var(--line-soft);
+            border-radius: 10px 0 0 10px
+        }
+
+        .tl-item:last-child {
+            border-radius: 0 10px 10px 0
+        }
+
+        .tl-item b {
+            font-size: 10.5px;
+            color: var(--ink);
+            display: block;
+            line-height: 1.35
+        }
+
+        .tl-item span {
+            font-size: 9px;
+            color: var(--faint);
+            letter-spacing: .06em;
+            text-transform: uppercase
+        }
+
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: 50%;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--gold);
+            transform: translateX(-50%)
+        }
+
+        @media (max-width:960px) {
+
+            .g2,
+            .g3,
+            .g4,
+            .g21,
+            .g12 {
+                grid-template-columns: 1fr
+            }
+
+            .porter {
+                grid-template-columns: 1fr
+            }
+
+            .p-center {
+                grid-column: 1;
+                grid-row: auto
+            }
+
+            .p-rival {
+                grid-column: 1
+            }
+
+            .wf-row,
+            .wf-mid {
+                display: flex;
+                flex-direction: column;
+                gap: 10px
+            }
+
+            .wf-line,
+            .wf-vline,
+            .wf-spine {
+                display: none
+            }
+
+            .wf-node {
+                min-height: 0
+            }
+
+            .wf-outcome {
+                grid-column: auto
+            }
+
+            .chain {
+                flex-direction: column;
+                gap: 8px
+            }
+
+            .chain-step {
+                border-radius: 10px !important
+            }
+
+            .road {
+                grid-template-columns: 1fr
+            }
+
+            .road::before {
+                display: none
+            }
+
+            .traj {
+                flex-direction: column;
+                align-items: stretch
+            }
+
+            .stage-grid {
+                grid-template-columns: 1fr 1fr
+            }
+
+            .hud .brand {
+                display: none
+            }
+
+            .gate {
+                width: 100% !important
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="progress">
+        <div class="progress-bar" id="pbar"></div>
+    </div>
+
+    <div class="deck" id="deck">
+
+        <!-- 01 · TITLE -->
+        <section class="slide active" data-title="Title & Cover">
+            <div class="orbit" style="width:540px;height:540px;top:-180px;right:-150px"></div>
+            <div class="orbit" style="width:400px;height:400px;bottom:-150px;left:-120px"></div>
+            <div class="inner" style="padding-bottom:70px">
+                <div class="title-wrap">
+                    <div class="crest a" style="--d:.05s"><span>HBL</span></div>
+                    <div class="kicker a" style="--d:.15s;justify-content:center">Summer Internship Project Report ·
+                        Trimester 4 · Batch 2025–27</div>
+                    <h1 class="h-serif h-xl a" style="--d:.3s;margin-top:20px">Strategic Assessment of <span
+                            class="gold it">Biotechnology</span> Diversification Opportunities</h1>
+                    <p class="lead a"
+                        style="--d:.45s;margin-top:14px;max-width:700px;margin-left:auto;margin-right:auto">A Corporate
+                        Strategy Perspective on Engineering-Led Growth in India's Biotechnology Ecosystem</p>
+                    <div class="rule a"
+                        style="--d:.55s;max-width:260px;margin-left:auto;margin-right:auto;margin-top:18px;margin-bottom:18px">
+                    </div>
+                    <div class="title-meta a" style="--d:.65s">
+                        <span>Devaansh Gupta · SAP ID 80662500036</span>
+                        <span>HBL Engineering Limited</span>
+                        <span>15 Mar — 30 Jun 2026</span>
+                    </div>
+                    <div class="title-meta a" style="--d:.76s">
+                        <span>Company Mentor : Dr. Raghunandan Seelaboyina, CTO — Nandigaon Unit</span>
+                    </div>
+                    <div class="title-meta a" style="--d:.86s">
+                        <span>SVKM's NMIMS University, Mumbai · School of Business Management</span>
+                        <span>MBA Digital Transformation · Dept. IT (Strategy &amp; Supply Chain)</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hint">Press → or click › to begin</div>
+        </section>
+
+        <!-- 02 · ENGAGEMENT -->
+        <section class="slide" data-title="Engagement Overview & Governance">
+            <div class="chapno"><b>02</b> / 24 · CONTEXT</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">The Engagement</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 8px">A Consulting Engagement, <span
+                        class="gold it">Not a Routine Internship</span></h2>
+                <p class="lead a" style="--d:.25s;max-width:920px">Designed for strategic supply-chain projects, the
+                    engagement pivoted into a <b style="color:var(--ink)">high-impact diversification study</b> —
+                    beginning with genetic engineering and expanding, through constant dialogue with mentor and
+                    leadership, into a <b style="color:var(--ink)">complete strategic analysis of the biotechnology
+                        value chain</b>.</p>
+                <div class="grid g4 a" style="--d:.4s;margin-top:22px">
+                    <div class="card gold-top">
+                        <div class="num-tag">◆ Vision</div>
+                        <h4>Mr. Aluru Jagadish Prasad</h4>
+                        <p>Honourable Chairman — set strategic direction; personally reviewed the project, emphasising
+                            analytical rigour and evidence-based decisions.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">◆ Mandate</div>
+                        <h4>Mr. Vaibhav Aggarwal</h4>
+                        <p>CXO, HBL Engineering — extended the opportunity and an assignment that evolved into a
+                            strategic corporate initiative.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">◆ Guide</div>
+                        <h4>Dr. Raghunandan Seelaboyina</h4>
+                        <p>Chief Technology Officer — Reporting Manager &amp; mentor; shaped the analytical direction
+                            through periodic strategic reviews.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">◆ Facilitator</div>
+                        <h4>Mr. Prabhaker Nittla</h4>
+                        <p>Deputy General Manager — constant availability and practical ecosystem insight that grounded
+                            the execution.</p>
+                    </div>
+                </div>
+                <div class="card a"
+                    style="--d:.55s;margin-top:14px;display:flex;gap:22px;align-items:center;flex-wrap:wrap">
+                    <span class="badge b-gold">Iterative Model</span>
+                    <p style="flex:1;min-width:260px">Problem definition → large-scale secondary intelligence →
+                        opportunity screening → strategic analysis → periodic validation → evidence-based
+                        recommendation.</p>
+                    <span class="pill"><i></i>15 March — 30 June 2026</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 03 · ABOUT HBL -->
+        <section class="slide" data-title="About HBL Engineering Limited">
+            <div class="chapno"><b>03</b> / 24 · CONTEXT</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">About the Organisation · Formerly HBL Power Systems</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 18px">A Technology-Gap Driven <span
+                        class="gold it">Enterprise</span></h2>
+                <div class="grid g4 a" style="--d:.28s">
+                    <div class="card" style="text-align:center">
+                        <div class="stat">1977</div>
+                        <div class="stat-lab">Founded · HQ Hyderabad</div>
+                    </div>
+                    <div class="card" style="text-align:center">
+                        <div class="stat">2,150<span style="font-size:.5em">+</span></div>
+                        <div class="stat-lab">Employees</div>
+                    </div>
+                    <div class="card" style="text-align:center">
+                        <div class="stat">50<span style="font-size:.5em">+</span></div>
+                        <div class="stat-lab">Export Countries</div>
+                    </div>
+                    <div class="card" style="text-align:center">
+                        <div class="stat">3</div>
+                        <div class="stat-lab">Business Segments</div>
+                    </div>
+                </div>
+                <div class="grid g2 a" style="--d:.42s;margin-top:14px">
+                    <div class="card gold-top">
+                        <div class="tiny" style="margin-bottom:12px">Business Philosophy — The HBL Model</div>
+                        <ul class="check">
+                            <li><b>Identify technology gaps</b> in India and build indigenous solutions</li>
+                            <li><b>Engineering-intensive</b> over capital-intensive businesses</li>
+                            <li><b>Avoid B2C</b> and commoditised markets; target niches with high barriers</li>
+                            <li><b>Own technology</b> — develop in-house, never license</li>
+                            <li><b>Long-horizon commercialization</b> — ~15 yrs conception-to-profit; Kavach ~20 yrs
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="tiny" style="margin-bottom:12px">Diversified Portfolio</div>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px">
+                            <span class="pill"><i></i>Industrial Batteries · Lead-Acid · Ni-Cd</span>
+                            <span class="pill"><i></i>Lithium-Ion &amp; Energy Storage</span>
+                            <span class="pill"><i></i>Defence Batteries &amp; Electronic Fuses</span>
+                            <span class="pill"><i></i>Rail Signalling · Kavach · TMS</span>
+                            <span class="pill"><i></i>Electric Drivetrains</span>
+                            <span class="pill"><i></i>Industrial Electronics</span>
+                        </div>
+                        <p class="foot-note">Industrial Batteries · Defence Businesses · Industrial Electronics —
+                            Source: HBL Annual Report 2024–25, Report Sections 6 &amp; 8.2</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 04 · PROBLEM -->
+        <section class="slide" data-title="Strategic Question & Objectives">
+            <div class="chapno"><b>04</b> / 24 · CONTEXT</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Problem Statement</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 18px">The Question That <span
+                        class="gold it">Framed Everything</span></h2>
+                <div class="grid g21">
+                    <div class="card a" style="--d:.28s;padding:28px">
+                        <div class="tiny" style="margin-bottom:12px">Core Strategic Question</div>
+                        <p class="quote">“Should HBL focus on biotechnology <span class="hl">products or services</span>
+                            — and will the ecosystem offer a diversification pathway within HBL's <span
+                                class="hl">proven strengths</span> and future value-creation model?”</p>
+                        <div class="rule"></div>
+                        <div class="tiny" style="margin-bottom:10px">Refined Problem Statement</div>
+                        <p class="small">Define a <b style="color:var(--ink)">niche, engineering-intensive
+                                opportunity</b> in genetic engineering &amp; biotechnology that fits HBL's technological
+                            capability and historical niche-identification strategy, is commercially viable, and secures
+                            long-term competitive advantage.</p>
+                    </div>
+                    <div>
+                        <div class="tiny a" style="--d:.4s;margin-bottom:10px">Research Objectives</div>
+                        <ul class="check a" style="--d:.45s">
+                            <li><b>Understand</b> the biotechnology &amp; genetic engineering industry and its growth
+                                drivers</li>
+                            <li><b>Identify</b> opportunity areas relevant to HBL's technological &amp; manufacturing
+                                skills</li>
+                            <li><b>Evaluate</b> opportunities on strategic, technical, commercial &amp; regulatory
+                                dimensions</li>
+                            <li><b>Discover</b> opportunities aligned with HBL's long-term growth strategy &amp;
+                                business model</li>
+                            <li><b>Assess</b> government policies, support programmes &amp; ecosystem partnerships for
+                                entry</li>
+                            <li><b>Build</b> a phased implementation roadmap for the best identified opportunity</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 05 · WORKFLOW -->
+        <section class="slide" data-title="Live Process Workflow (Animated)">
+            <div class="chapno"><b>05</b> / 24 · PROCESS</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Methodology · Seven-Phase Consulting Workflow · Figure 7.1.1
+                </div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 16px">How the Engagement Unfolded — <span
+                        class="gold it">A Live Workflow</span></h2>
+                <div class="wf" id="wf">
+                    <div class="wf-row">
+                        <div class="wf-node gc1" style="--d:.2s"><span class="n">PHASE 01</span>
+                            <h5>Initiation &amp; Scope Evolution</h5>
+                            <p>Genetic-engineering brief expands, via mentor dialogue, into a full biotech-ecosystem
+                                assessment</p>
+                            <div class="wf-out">Output · Refined strategic question &amp; scope</div>
+                        </div>
+                        <div class="wf-line gc2" style="--d:.45s"></div>
+                        <div class="wf-node gc3" style="--d:.55s"><span class="n">PHASE 02</span>
+                            <h5>Intelligence Acquisition</h5>
+                            <p>Annual reports, policy documents, patents, scientific literature, disclosures, market
+                                intelligence</p>
+                            <div class="wf-out">Output · Multi-source intelligence base</div>
+                        </div>
+                        <div class="wf-line gc4" style="--d:.8s"></div>
+                        <div class="wf-node gc5" style="--d:.9s"><span class="n">PHASE 03</span>
+                            <h5>Data Preparation &amp; Repository</h5>
+                            <p>157 organisations screened; 643 documented observations structured for analysis</p>
+                            <div class="wf-out">Output · Strategic research repository</div>
+                        </div>
+                        <div class="wf-line gc6" style="--d:1.15s"></div>
+                        <div class="wf-node gc7 pulse" style="--d:1.25s"><span class="n">PHASE 04</span>
+                            <h5>Structured Strategic Analysis</h5>
+                            <p>Value chain · bottlenecks · clusters · gap analysis · capability mapping · screening ·
+                                validation · scoring</p>
+                            <div class="wf-out">Output · Ranked opportunity themes</div>
+                        </div>
+                    </div>
+                    <div class="wf-mid">
+                        <div class="wf-spine"><span class="spine-lab a" style="--d:1.5s">↺ &nbsp;Periodic management
+                                reviews — continuous validation &amp; refinement with CTO, DGM &amp; leadership</span>
+                        </div>
+                        <div class="wf-vline"></div>
+                    </div>
+                    <div class="wf-row">
+                        <div class="wf-outcome" style="--d:2.5s"><span class="sym">❖</span><span
+                                class="lab"><b>Outcome</b> — an evidence-based, implementation-ready diversification
+                                strategy for HBL</span></div>
+                        <div class="wf-node gc3" style="--d:2.2s"><span class="n">PHASE 07</span>
+                            <h5>Implementation Planning</h5>
+                            <p>Phased entry strategy, four-phase roadmap, KPIs, funding pathways, risk mitigation</p>
+                            <div class="wf-out">Output · Actionable roadmap</div>
+                        </div>
+                        <div class="wf-line rl gc4" style="--d:2s"></div>
+                        <div class="wf-node gc5" style="--d:1.9s"><span class="n">PHASE 06</span>
+                            <h5>Recommendation Development</h5>
+                            <p>Evidence-based recommendation; positioning as engineering-led commercialization enabler
+                            </p>
+                            <div class="wf-out">Output · Strategic recommendation</div>
+                        </div>
+                        <div class="wf-line rl gc6" style="--d:1.65s"></div>
+                        <div class="wf-node gc7 pulse" style="--d:1.55s"><span class="n">PHASE 05</span>
+                            <h5>Management Reviews</h5>
+                            <p>Iterative validation with CTO, DGM &amp; business leadership; sensitivity-based
+                                refinement</p>
+                            <div class="wf-out">Output · Validated findings</div>
+                        </div>
+                    </div>
+                </div>
+                <div style="display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin-top:16px">
+                    <button class="replay a" style="--d:2.7s" id="wfReplay">↻ &nbsp;Replay Workflow</button>
+                    <p class="small a" style="--d:2.8s;flex:1;min-width:280px">Not a linear research exercise — multiple
+                        review cycles, sensitivity-based screening and continuous analytical refinement shaped the final
+                        recommendation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 06 · RESEARCH SCALE -->
+        <section class="slide" data-title="Research Scale & Intelligence Base">
+            <div class="chapno"><b>06</b> / 24 · PROCESS</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Scale of Research</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 22px">The Intelligence <span
+                        class="gold it">Base</span></h2>
+                <div class="grid g4 a" style="--d:.3s">
+                    <div class="card" style="text-align:center">
+                        <div class="stat"><span class="num" data-target="157">0</span></div>
+                        <div class="stat-lab">Organisations Screened</div>
+                    </div>
+                    <div class="card" style="text-align:center">
+                        <div class="stat"><span class="num" data-target="643">0</span></div>
+                        <div class="stat-lab">Documented Observations</div>
+                    </div>
+                    <div class="card" style="text-align:center">
+                        <div class="stat"><span class="num" data-target="9">0</span></div>
+                        <div class="stat-lab">Opportunity Clusters</div>
+                    </div>
+                    <div class="card" style="text-align:center">
+                        <div class="stat"><span class="num" data-target="10">0</span></div>
+                        <div class="stat-lab">Analytical Stages</div>
+                    </div>
+                </div>
+                <div class="grid g2" style="margin-top:14px">
+                    <div class="card a" style="--d:.45s">
+                        <div class="tiny" style="margin-bottom:12px">The Ten-Stage Analytical Sequence</div>
+                        <div class="stage-grid">
+                            <div class="stage"><b>01</b><span>Company Screening</span></div>
+                            <div class="stage"><b>02</b><span>Ecosystem Mapping</span></div>
+                            <div class="stage"><b>03</b><span>Policy Assessment</span></div>
+                            <div class="stage"><b>04</b><span>Technology-Gap Analysis</span></div>
+                            <div class="stage"><b>05</b><span>Capability Mapping</span></div>
+                            <div class="stage"><b>06</b><span>Market Prioritisation</span></div>
+                            <div class="stage"><b>07</b><span>Competitive Evaluation</span></div>
+                            <div class="stage"><b>08</b><span>Opportunity Assessment</span></div>
+                            <div class="stage"><b>09</b><span>Implementation Planning</span></div>
+                            <div class="stage"><b>10</b><span>Risk Analysis</span></div>
+                        </div>
+                    </div>
+                    <div class="card a" style="--d:.55s">
+                        <div class="tiny" style="margin-bottom:12px">Source Architecture</div>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px">
+                            <span class="pill"><i></i>Annual Reports</span><span class="pill"><i></i>Policy
+                                Documents</span><span class="pill"><i></i>Patents</span><span
+                                class="pill"><i></i>Scientific Literature</span><span class="pill"><i></i>Company
+                                Disclosures</span><span class="pill"><i></i>Industry Reports</span><span
+                                class="pill"><i></i>Incubator &amp; Conference Databases</span><span
+                                class="pill"><i></i>Government Portals</span>
+                        </div>
+                        <p class="foot-note">Coverage: genomics · diagnostics · bioinformatics · biomanufacturing · lab
+                            technologies · instrumentation · biotech infrastructure · commercialization services ·
+                            enabling technologies</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 07 · MARKET -->
+        <section class="slide" data-title="India's Biotech Landscape & BioE3">
+            <div class="chapno"><b>07</b> / 24 · ANALYSIS</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Industry Assessment · India Bio-Economy Report 2024</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 4px">India's Bioeconomy — <span
+                        class="gold it">A Sixteen-Fold Surge</span></h2>
+                <div class="grid g21" style="margin-top:16px">
+                    <div class="card a" style="--d:.28s">
+                        <div class="tiny" style="margin-bottom:6px">Bioeconomy Trajectory (USD)</div>
+                        <div class="traj">
+                            <div class="traj-pt">
+                                <div class="traj-val">$10 B</div>
+                                <div class="traj-bar" style="height:58px;--d:.4s"></div>
+                                <div class="traj-yr">2014</div>
+                            </div>
+                            <div class="traj-pt">
+                                <div class="traj-val">$165.7 B</div>
+                                <div class="traj-bar" style="height:132px;--d:.6s"></div>
+                                <div class="traj-yr">2024 · 4.25% of GDP</div>
+                            </div>
+                            <div class="traj-pt">
+                                <div class="traj-val">$300 B</div>
+                                <div class="traj-bar"
+                                    style="height:190px;background:linear-gradient(180deg,var(--gold-2),rgba(201,162,75,.25));--d:.8s">
+                                </div>
+                                <div class="traj-yr">2030 · National Target</div>
+                            </div>
+                        </div>
+                        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px">
+                            <span class="pill"><i></i>Genomics &amp; Precision Medicine</span><span
+                                class="pill"><i></i>Molecular Diagnostics</span><span class="pill"><i></i>Biologics
+                                &amp; Vaccines</span><span class="pill"><i></i>Synthetic Biology</span><span
+                                class="pill"><i></i>Bio-AI &amp; Bioinformatics</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="card gold-top a" style="--d:.42s;margin-bottom:12px">
+                            <div class="num-tag">BioE3 Policy · Union Cabinet, Aug 2024</div>
+                            <h4>Biotechnology for Economy, Environment &amp; Employment</h4>
+                            <p>A structural pivot from research-funding to <b
+                                    style="color:var(--ink)">industrialisation</b> — converging biotechnology with
+                                engineering, AI, digital technologies and high-performance biomanufacturing.</p>
+                        </div>
+                        <div class="card a" style="--d:.55s">
+                            <div class="tiny" style="margin-bottom:10px">National Infrastructure Mandates</div>
+                            <div style="display:flex;flex-direction:column;gap:8px">
+                                <span class="pill"><i></i>Bio-AI Hubs</span>
+                                <span class="pill"><i></i>Bio-foundries</span>
+                                <span class="pill"><i></i>Biomanufacturing Hubs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="card a"
+                    style="--d:.68s;margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+                    <span class="badge b-gold">Key Insight</span>
+                    <p class="small" style="flex:1;min-width:280px">Biotechnology is shifting <b
+                            style="color:var(--ink)">from a science-driven field to an industrialised sector</b> —
+                        increasingly dependent on engineering, automation, process optimisation, monitoring systems and
+                        commercialization infrastructure.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 08 · VALUE CHAIN -->
+        <section class="slide" data-title="Biotechnology Value Chain Mapping">
+            <div class="chapno"><b>08</b> / 24 · ANALYSIS</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Value Chain Analysis · Figure 9.2.1</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 6px">Where Do Value — and Bottleneck — <span
+                        class="gold it">Actually Sit?</span></h2>
+                <p class="lead a" style="--d:.25s;max-width:900px">Biotechnology is not one industry but a chain of
+                    stages with radically different capability demands. Engineering expertise becomes decisive <b
+                        style="color:var(--ink)">later</b> — as products move from lab to commercial deployment.</p>
+                <div class="chain a" style="--d:.4s;margin-top:20px">
+                    <div class="chain-step">
+                        <div class="ic">🧬</div>
+                        <h6>Discovery &amp; Research</h6>
+                        <p>Biology-intensive · long cycles · scientific IP</p>
+                    </div>
+                    <div class="chain-step">
+                        <div class="ic">🔬</div>
+                        <h6>Lab Validation</h6>
+                        <p>Testing, analytical systems, reproducibility</p>
+                    </div>
+                    <div class="chain-step hot">
+                        <div class="ic">⚗️</div>
+                        <h6>Pilot &amp; Scale-Up</h6>
+                        <p>Process engineering, instrumentation, automation</p>
+                    </div>
+                    <div class="chain-step hot">
+                        <div class="ic">🏭</div>
+                        <h6>Biomanufacturing</h6>
+                        <p>Reliability, environmental control, continuity</p>
+                    </div>
+                    <div class="chain-step hot">
+                        <div class="ic">🚀</div>
+                        <h6>Commercialisation</h6>
+                        <p>QA, traceability, compliance, monitoring</p>
+                    </div>
+                </div>
+                <div class="a" style="--d:.6s">
+                    <div class="eng-bar"></div>
+                    <div class="eng-labels"><span>Biology-Intensive</span><b>← Engineering Intensity Increases
+                            →</b><span>Engineering-Intensive</span></div>
+                </div>
+                <div class="grid g3 a" style="--d:.72s;margin-top:18px">
+                    <div class="card">
+                        <h4 style="font-size:15px">Support Activities</h4>
+                        <p>Monitoring · Quality Assurance · Traceability · Compliance · Environmental Control ·
+                            Operational Continuity — spanning the entire chain.</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="font-size:15px">Structural Shift</h4>
+                        <p>As the sector matures, bottlenecks migrate from scientific discovery to scale-up, deployment,
+                            compliance and infrastructure.</p>
+                    </div>
+                    <div class="card">
+                        <h4 style="font-size:15px">Strategic Signal</h4>
+                        <p>Bio-AI Hubs, Bio-foundries &amp; Biomanufacturing Hubs are explicitly mandated as essential
+                            national infrastructure in BioE3.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 09 · BOTTLENECKS -->
+        <section class="slide" data-title="Commercialization Bottlenecks">
+            <div class="chapno"><b>09</b> / 24 · ANALYSIS</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Commercialization Bottlenecks · Section 9.2.2</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 16px">The Constraint Is No Longer <span
+                        class="gold it">Discovery</span></h2>
+                <div class="card a" style="--d:.28s;padding:26px;margin-bottom:14px">
+                    <p class="quote" style="text-align:center">“Commercialization infrastructure is limiting
+                        biotechnology development <span class="hl">more than a shortage of scientific discovery</span>.”
+                    </p>
+                    <p class="small" style="text-align:center;margin-top:10px">— Convergent finding across policy
+                        documents, industry reports and company-screening results</p>
+                </div>
+                <div class="grid g3 a" style="--d:.45s">
+                    <div class="card gold-top">
+                        <div class="num-tag">Evidence 01</div>
+                        <h4>BioE3 Framework</h4>
+                        <p>Mandates Bio-AI Hubs, Bio-foundries &amp; Biomanufacturing Hubs — infrastructure explicitly
+                            built to accelerate scale-up and industrial deployment.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Evidence 02</div>
+                        <h4>BIRAC Initiatives</h4>
+                        <p>Biomanufacturing activities centre on common pilot-scale manufacturing facilities —
+                            identifying scale-up capacity as a major ecosystem limitation.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Evidence 03</div>
+                        <h4>PreferCo–Glatt CoE, Hyderabad</h4>
+                        <p>Centre of Excellence for Bioprocess Scale-Up — merging automation, instrumentation, process
+                            engineering and AI-driven operational systems.</p>
+                    </div>
+                </div>
+                <div class="card a"
+                    style="--d:.6s;margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+                    <span class="badge b-gold">Implication</span>
+                    <p class="small" style="flex:1;min-width:280px">Future biotechnology expansion will depend less on
+                        new science and more on the capacity to <b style="color:var(--ink)">commercialise, scale,
+                            monitor and operate</b> biological systems reliably — opening the door for engineering-led
+                        players.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10 · CLUSTERS -->
+        <section class="slide" data-title="Ecosystem Mapping — 9 Opportunity Clusters">
+            <div class="chapno"><b>10</b> / 24 · ANALYSIS</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Ecosystem Mapping · 157 Organisations Screened</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 16px">Nine Opportunity <span
+                        class="gold it">Clusters</span> Emerge</h2>
+                <div class="grid g3 a" style="--d:.28s">
+                    <div class="cluster">
+                        <div class="cn">Cluster 01</div>
+                        <h6>Genomics &amp; Precision Medicine</h6>
+                        <p>Sequencing platforms, genomic services, targeted therapies</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 02</div>
+                        <h6>Diagnostics &amp; Molecular Testing</h6>
+                        <p>Molecular diagnostics, predictive healthcare, early detection</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 03</div>
+                        <h6>Bioinformatics &amp; Digital Platforms</h6>
+                        <p>Computational biology, AI/ML tools, research analytics</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 04</div>
+                        <h6>Laboratory Technologies &amp; Instrumentation</h6>
+                        <p>Scientific instruments, analytical testing, lab equipment</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 05</div>
+                        <h6>Clinical Trial &amp; Research Services</h6>
+                        <p>CROs, validation services, regulatory support</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 06</div>
+                        <h6>Biomanufacturing &amp; Process Support</h6>
+                        <p>Scale-up, process optimisation, CDMO capabilities</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 07</div>
+                        <h6>Biotechnology Infrastructure</h6>
+                        <p>Facilities, biobanking, cold-chain, incubation ecosystems</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 08</div>
+                        <h6>Commercialization Support Services</h6>
+                        <p>Technology translation, funding access, deployment support</p>
+                    </div>
+                    <div class="cluster">
+                        <div class="cn">Cluster 09</div>
+                        <h6>Monitoring &amp; Enabling Technologies</h6>
+                        <p>Traceability, environmental monitoring, operational systems</p>
+                    </div>
+                </div>
+                <div class="card a" style="--d:.5s;margin-top:14px">
+                    <div class="tiny" style="margin-bottom:10px">Five Recurring Patterns from Screening · Section 9.4.3
+                    </div>
+                    <div style="display:flex;flex-wrap:wrap;gap:8px">
+                        <span class="pill"><i></i>Increasingly interdisciplinary — biology × engineering × AI</span>
+                        <span class="pill"><i></i>Value creation extends beyond scientific discovery</span>
+                        <span class="pill"><i></i>Lab &amp; scientific infrastructure growing in importance</span>
+                        <span class="pill"><i></i>Digital technologies integrated across the entire chain</span>
+                        <span class="pill"><i></i>Innovation ecosystems critical for commercialization</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11 · GAP ANALYSIS -->
+        <section class="slide" data-title="Technology & Commercialization Gap Analysis">
+            <div class="chapno"><b>11</b> / 24 · ANALYSIS</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Technology &amp; Commercialization Gap Analysis · Section 9.5
+                </div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 6px">Three Emerging <span class="gold it">White
+                        Spaces</span></h2>
+                <p class="lead a" style="--d:.25s;max-width:920px">Gaps assessed on: continued industry need ·
+                    operational/commercial impact · scalability to deployment · strategic relevance for
+                    engineering-based solution providers.</p>
+                <div class="grid g3 a" style="--d:.4s;margin-top:18px">
+                    <div class="card gold-top">
+                        <div class="num-tag">White Space 01</div>
+                        <h4>Commercialization Infrastructure</h4>
+                        <p>Despite BioE3's push for Bio-foundries and Biomanufacturing Hubs, capacity to support
+                            commercialization lags projected sector growth — underdeveloped but strategically critical.
+                        </p>
+                        <div style="margin-top:12px"><span class="badge b-red">High Severity</span></div>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">White Space 02</div>
+                        <h4>Monitoring, Traceability &amp; Compliance</h4>
+                        <p>As biotech enters regulated environments, environmental monitoring, quality assurance,
+                            auditability, data integrity and compliance management become decisive.</p>
+                        <div style="margin-top:12px"><span class="badge b-red">High Severity</span></div>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">White Space 03</div>
+                        <h4>Reliability-Critical Operational Infrastructure</h4>
+                        <p>Biotech plants &amp; labs depend on continuous operation — storage, environmental control,
+                            supporting infrastructure. Industry focus remains on science, leaving reliability
+                            under-served.</p>
+                        <div style="margin-top:12px"><span class="badge b-red">High Severity</span></div>
+                    </div>
+                </div>
+                <div class="card a" style="--d:.58s;margin-top:14px;padding:22px;text-align:center">
+                    <p class="quote">“The most significant gaps are <span class="hl">engineering gaps, not biology
+                            gaps</span>.”</p>
+                    <p class="small" style="margin-top:8px">These bottlenecks cut across multiple biotech segments
+                        simultaneously — giving solutions wider applicability and higher scalability than
+                        product-specific offerings.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 12 · CAPABILITIES -->
+        <section class="slide" data-title="HBL Capability Mapping">
+            <div class="chapno"><b>12</b> / 24 · CAPABILITY</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Capability Mapping · Resource-Based View (Barney, 1991)</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 14px">Five Core Capabilities — <span
+                        class="gold it">A Repeatable Diversification Engine</span></h2>
+                <div class="grid g3 a" style="--d:.3s">
+                    <div class="cap"><span class="cn">01</span>
+                        <h6>Technology-Gap Identification</h6>
+                        <p>Spotting under-served, high-barrier markets where indigenous engineering can win — directly
+                            applicable to imported instrumentation &amp; monitoring systems.</p>
+                    </div>
+                    <div class="cap"><span class="cn">02</span>
+                        <h6>Engineering-Led Product Development</h6>
+                        <p>Systems engineering, electronics integration, embedded systems, reliability engineering —
+                            technology owned, never licensed.</p>
+                    </div>
+                    <div class="cap"><span class="cn">03</span>
+                        <h6>Reliability-Critical Systems Engineering</h6>
+                        <p>Mission-critical domains — railway signalling, Kavach, defence electronics — demanding fault
+                            tolerance, monitoring, redundancy &amp; compliance.</p>
+                    </div>
+                    <div class="cap"><span class="cn">04</span>
+                        <h6>Advanced Manufacturing &amp; Systems Integration</h6>
+                        <p>Facilities at Hyderabad, Nandigaon, Vizianagaram, Vizakhapatnam; vertical integration;
+                            custom-built production systems.</p>
+                    </div>
+                    <div class="cap"><span class="cn">05</span>
+                        <h6>Long-Term Technology Commercialization</h6>
+                        <p>Proven patience: nurturing technologies through pilot validation, adoption cycles and
+                            ecosystem development — ~15 yrs average to profit.</p>
+                    </div>
+                    <div class="cap"
+                        style="display:flex;flex-direction:column;justify-content:center;background:linear-gradient(160deg,rgba(201,162,75,.12),rgba(201,162,75,.03));border-color:rgba(201,162,75,.4)">
+                        <h6 style="color:var(--gold-2)">Strategic Transferability</h6>
+                        <p>These capabilities are cross-industry — the same repeatable model that built batteries,
+                            defence electronics and Kavach can address biotech's engineering gaps.</p>
+                    </div>
+                </div>
+                <div class="a" style="--d:.5s;margin-top:16px">
+                    <div class="tiny" style="margin-bottom:12px">Historical Diversification Pattern · Table 9.6A</div>
+                    <div class="tl-strip">
+                        <div class="tl-item"><b>Industrial Batteries</b><span>Lead-acid · Ni-Cd</span></div>
+                        <div class="tl-item"><b>Defence Batteries &amp; Fuses</b><span>Defence electronics</span></div>
+                        <div class="tl-item"><b>Rail Signalling</b><span>Kavach · TMS</span></div>
+                        <div class="tl-item"><b>Lithium-Ion</b><span>Energy storage</span></div>
+                        <div class="tl-item"><b>Electric Drivetrains</b><span>E-mobility</span></div>
+                        <div class="tl-item" style="background:rgba(201,162,75,.1)"><b
+                                style="color:var(--gold-2)">Biotech Enablers?</b><span>The next gap</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 13 · GATES -->
+        <section class="slide" data-title="Four-Gate Strategic Screening">
+            <div class="chapno"><b>13</b> / 24 · SCREENING</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Strategic Opportunity Screening · Porter (1996) · Barney (1991)
+                </div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 16px">Four Gates — <span
+                        class="gold it">Strategy Is Exclusion</span></h2>
+                <div class="grid g12">
+                    <div class="gates a" style="--d:.28s">
+                        <div class="gate"><span class="gno">GATE 1</span>
+                            <div>
+                                <div class="gt">Strategic Compatibility</div>
+                                <div class="gd">Does it fit HBL's engineering-led capability base?</div>
+                            </div>
+                        </div>
+                        <div class="gate"><span class="gno">GATE 2</span>
+                            <div>
+                                <div class="gt">Market Attractiveness</div>
+                                <div class="gd">Growth, scalability, demand sustainability</div>
+                            </div>
+                        </div>
+                        <div class="gate"><span class="gno">GATE 3</span>
+                            <div>
+                                <div class="gt">Risk Assessment</div>
+                                <div class="gd">Technical, regulatory, operational &amp; investment risk</div>
+                            </div>
+                        </div>
+                        <div class="gate survive"><span class="gno">GATE 4</span>
+                            <div>
+                                <div class="gt">Competitive Advantage</div>
+                                <div class="gd">Differentiated, defensible, capability-built position</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="tiny a" style="--d:.4s;margin-bottom:10px">Systematically Eliminated — Despite
+                            Market Appeal</div>
+                        <div class="a" style="--d:.46s">
+                            <div class="elim-item"><span class="x">✕</span>
+                                <div><b>Therapeutics · Gene Editing · Drug Discovery · Precision Medicine</b>
+                                    <p>Biology-intensive; require scientific research, clinical validation &amp;
+                                        regulatory capabilities far from HBL's competencies.</p>
+                                </div><span class="tag badge b-red">Gate 1</span>
+                            </div>
+                        </div>
+                        <div class="a" style="--d:.56s">
+                            <div class="elim-item"><span class="x">✕</span>
+                                <div><b>Genomics Platforms</b>
+                                    <p>High market promise but technologically complex, ecosystem-dependent, uncertain
+                                        commercialization pathways.</p>
+                                </div><span class="tag badge b-red">Gate 3</span>
+                            </div>
+                        </div>
+                        <div class="a" style="--d:.66s">
+                            <div class="elim-item"><span class="x">✕</span>
+                                <div><b>Contract Research (CRO) Services</b>
+                                    <p>Limited differentiation potential and weak relevance to HBL's historical sources
+                                        of competitive advantage.</p>
+                                </div><span class="tag badge b-red">Gate 4</span>
+                            </div>
+                        </div>
+                        <div class="card a" style="--d:.76s;margin-top:12px;display:flex;gap:14px;align-items:center">
+                            <span class="badge b-green">Outcome</span>
+                            <p class="small" style="flex:1">Five survivors remain — <b style="color:var(--ink)">every
+                                    one of them engineering-intensive, not biology-intensive.</b></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 14 · THEMES -->
+        <section class="slide" data-title="Survivor Portfolio → Three Strategic Themes">
+            <div class="chapno"><b>14</b> / 24 · SCREENING</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Strategic Survivor Portfolio · Table 9.8A</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 6px">Five Survivors Converge Into <span
+                        class="gold it">Three Strategic Themes</span></h2>
+                <p class="small a" style="--d:.22s;max-width:920px">Biotech customers don't buy isolated features — they
+                    buy integrated solutions to operational problems. Survivors were bundled into three business cases:
+                    reliability, traceability &amp; compliance, and scale-up infrastructure.</p>
+                <div class="grid g3 a" style="--d:.36s;margin-top:18px">
+                    <div class="theme"><span class="tl">Theme A</span>
+                        <h5>Laboratory Monitoring &amp; Reliability Systems</h5>
+                        <p>Facility-level operational reliability — environmental monitoring, continuity, calibration
+                            integrity across biotech facilities.</p>
+                        <div class="verdict"><span class="badge b-green">Strong Contender</span> <span class="small"
+                                style="margin-left:8px">Universal need, but facility-centric scope</span></div>
+                    </div>
+                    <div class="theme"><span class="tl">Theme B</span>
+                        <h5>Compliance &amp; Traceability Platforms</h5>
+                        <p>Software-driven compliance, auditability, data integrity &amp; workflow management for
+                            regulated biotech environments.</p>
+                        <div class="verdict"><span class="badge b-amber">Weakest Fit</span> <span class="small"
+                                style="margin-left:8px">Software-centric; under-leverages manufacturing &amp;
+                                electronics</span></div>
+                    </div>
+                    <div class="theme win"><span class="tl">Theme C</span>
+                        <h5>Biomanufacturing Infrastructure &amp; Monitoring Solutions</h5>
+                        <p>Ecosystem-scale infrastructure for scale-up &amp; commercialization — process support,
+                            monitoring, reliability, systems integration.</p>
+                        <div class="verdict"><span class="badge b-gold">Recommended</span> <span class="small"
+                                style="margin-left:8px">Best balance of market need &amp; HBL capability</span></div>
+                    </div>
+                </div>
+                <div class="card a"
+                    style="--d:.54s;margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+                    <span class="badge b-gold">Why Theme C Leads</span>
+                    <p class="small" style="flex:1;min-width:280px">It sits at the exact intersection of <b
+                            style="color:var(--ink)">biotechnology growth and biotechnology bottlenecks</b> — India
+                        lacks not ambition in bio-innovation, but the infrastructure to reliably scale and commercialise
+                        it. Precisely HBL's historical specialty.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 15 · MATRIX -->
+        <section class="slide" data-title="Multi-Criteria Comparative Evaluation">
+            <div class="chapno"><b>15</b> / 24 · VALIDATION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Commercial Validation · Figure 9.8.1</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 14px">Six Dimensions, <span
+                        class="gold it">Three Themes</span></h2>
+                <div class="card a" style="--d:.26s;padding:22px">
+                    <table class="mtx">
+                        <thead>
+                            <tr>
+                                <th>Dimension</th>
+                                <th>Theme A · Lab Reliability</th>
+                                <th>Theme B · Compliance Platforms</th>
+                                <th>Theme C · Biomanufacturing Infra</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>Strategic Fit with HBL</td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on s"></i><i class="dot on s"></i><i
+                                            class="dot on s"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>Market Potential</td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on s"></i><i class="dot on s"></i><i
+                                            class="dot on s"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>Scalability</td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on s"></i><i class="dot on s"></i><i
+                                            class="dot on s"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>Competitive Intensity (favourability)</td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on s"></i><i class="dot on s"></i><i
+                                            class="dot"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>Capability Leverage</td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on s"></i><i class="dot on s"></i><i
+                                            class="dot"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></td>
+                            </tr>
+                            <tr>
+                                <td>Long-Term Sustainability</td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on s"></i><i class="dot on s"></i><i
+                                            class="dot on s"></i><i class="dot"></i><i class="dot"></i></span></td>
+                                <td><span class="dots"><i class="dot on"></i><i class="dot on"></i><i
+                                            class="dot on"></i><i class="dot on"></i><i class="dot on"></i></span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="grid g3 a" style="--d:.46s;margin-top:14px">
+                    <div class="card">
+                        <p><b style="color:var(--ink)">Theme A —</b> Attractive and universal, but narrower: operational
+                            reliability rather than the broader commercialization growth challenge.</p>
+                    </div>
+                    <div class="card">
+                        <p><b style="color:var(--ink)">Theme B —</b> Timely, yet competes against software/LIMS vendors;
+                            commoditisation risk; weakest use of HBL's hardware heritage.</p>
+                    </div>
+                    <div class="card" style="border-color:rgba(201,162,75,.45)">
+                        <p><b style="color:var(--gold-2)">Theme C —</b> Multiple reinforcing advantages across
+                            dimensions — the basis of a weight-invariant recommendation.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 16 · TAM -->
+        <section class="slide" data-title="TAM · SAM · SOM Market Sizing">
+            <div class="chapno"><b>16</b> / 24 · VALIDATION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Market Sizing · Blank &amp; Dorf Framework · Table 9.8B</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 14px">TAM · SAM · SOM — <span
+                        class="gold it">Where Can HBL Actually Win?</span></h2>
+                <div class="grid g12">
+                    <div class="card a" style="--d:.26s">
+                        <div class="tiny" style="margin-bottom:10px">Definitions</div>
+                        <p class="small" style="line-height:1.9"><b style="color:var(--gold-2)">TAM</b> — Total
+                            theoretical market demand<br><b style="color:var(--gold-2)">SAM</b> — Segment reachable
+                            within HBL's geography, customer type &amp; capabilities<br><b
+                                style="color:var(--gold-2)">SOM</b> — Share HBL could realistically capture</p>
+                        <div class="rule"></div>
+                        <p class="small">Market size alone never decides — the ability to move from early opportunity to
+                            <b style="color:var(--ink)">scalable market adoption</b> is what matters (Moore, 2014).</p>
+                    </div>
+                    <div class="card a" style="--d:.38s;padding:24px">
+                        <div class="trow">
+                            <div class="tn">Theme C · Biomanufacturing Infrastructure <span class="badge b-gold"
+                                    style="margin-left:auto">Strongest on all three</span></div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-t" style="--w:96%;--d:.5s"></div>
+                            </div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-s" style="--w:84%;--d:.62s"></div>
+                            </div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-o" style="--w:72%;--d:.74s"></div>
+                            </div>
+                        </div>
+                        <div class="trow">
+                            <div class="tn">Theme A · Laboratory Reliability <span class="small"
+                                    style="margin-left:auto">Large, but facility-centric</span></div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-t" style="--w:74%;--d:.86s"></div>
+                            </div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-s" style="--w:58%;--d:.98s"></div>
+                            </div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-o" style="--w:46%;--d:1.1s"></div>
+                            </div>
+                        </div>
+                        <div class="trow" style="margin-bottom:4px">
+                            <div class="tn">Theme B · Compliance Platforms <span class="small"
+                                    style="margin-left:auto">Narrower — commoditisation</span></div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-t" style="--w:56%;--d:1.22s"></div>
+                            </div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-s" style="--w:40%;--d:1.34s"></div>
+                            </div>
+                            <div class="mini-track">
+                                <div class="mini-fill mf-o" style="--w:28%;--d:1.46s"></div>
+                            </div>
+                        </div>
+                        <div class="leg"><span><i style="background:var(--gold)"></i>TAM</span><span><i
+                                    style="background:#98a2b5"></i>SAM</span><span><i
+                                    style="background:#7a8296"></i>SOM</span></div>
+                    </div>
+                </div>
+                <div class="card a"
+                    style="--d:.6s;margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+                    <span class="badge b-gold">Why Theme C Wins</span>
+                    <p class="small" style="flex:1;min-width:280px">Commercialization infrastructure is a <b
+                            style="color:var(--ink)">recurring, ecosystem-wide requirement</b> — needed across pilot
+                        facilities, biomanufacturing plants, scale-up centres, CDMOs and BioE3-supported hubs. The same
+                        solution logic transfers between customer segments.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 17 · PORTER -->
+        <section class="slide" data-title="Porter's Five Forces — Theme C">
+            <div class="chapno"><b>17</b> / 24 · VALIDATION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Porter's Five Forces · Theme C · Figure 9.8.2</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 14px">Is the Structure <span
+                        class="gold it">Defensible?</span></h2>
+                <div class="porter">
+                    <div class="p-card a" style="--d:.26s"><span class="badge b-green">Low</span>
+                        <h6>Threat of New Entrants</h6>
+                        <p>Requires interdisciplinary breadth — engineering, automation, monitoring, validation,
+                            reliability, deployment. Customers prefer proven suppliers; failure in regulated
+                            environments is costly.</p>
+                    </div>
+                    <div class="p-center a" style="--d:.4s">
+                        <div class="tiny" style="margin-bottom:8px">Industry Attractiveness</div>
+                        <div class="h-serif gold" style="font-size:32px;font-style:italic">Favourable</div>
+                        <p class="small" style="margin-top:10px">High entry barriers · low substitution · manageable
+                            power dynamics — conditions Porter links to sustainable profitability, amplified by HBL's
+                            pre-existing capabilities.</p>
+                    </div>
+                    <div class="p-card a" style="--d:.3s"><span class="badge b-amber">Medium–High</span>
+                        <h6>Buyer Bargaining Power</h6>
+                        <p>Large biotech buyers negotiate hard — but are highly sensitive to uptime, compliance &amp;
+                            continuity. Power softens when the offer is a reliability solution, not a commodity device.
+                        </p>
+                    </div>
+                    <div class="p-card a" style="--d:.36s"><span class="badge b-green">Low</span>
+                        <h6>Threat of Substitutes</h6>
+                        <p>No direct substitute for integrated commercialization-support infrastructure. Cobbled
+                            multi-vendor alternatives increase complexity and reduce system-level reliability.</p>
+                    </div>
+                    <div class="p-card a" style="--d:.46s"><span class="badge b-amber">Medium</span>
+                        <h6>Supplier Bargaining Power</h6>
+                        <p>Sensors, instrumentation &amp; electronics inputs exist; specialised supplier leverage is
+                            mitigated by HBL's electronics manufacturing &amp; systems-integration experience.</p>
+                    </div>
+                    <div class="p-card p-rival a"
+                        style="--d:.54s;display:flex;gap:20px;align-items:center;flex-wrap:wrap"><span
+                            class="badge b-amber">Medium</span>
+                        <h6 style="margin:0">Industry Rivalry</h6>
+                        <p style="flex:1;min-width:260px;margin:0">Instrumentation, automation and monitoring suppliers
+                            exist — but no clear leader in <b style="color:var(--ink)">integrated biomanufacturing
+                                support infrastructure</b>. A fragmented market leaves room for differentiated
+                            positioning.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 18 · SCORING -->
+        <section class="slide" data-title="Weighted Opportunity Scoring Model">
+            <div class="chapno"><b>18</b> / 24 · DECISION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Weighted Opportunity Scoring Model · Section 9.9</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 14px">The Final <span class="gold it">Decision
+                        Architecture</span></h2>
+                <div class="grid g12">
+                    <div class="a" style="--d:.26s">
+                        <div class="tiny" style="margin-bottom:10px">Criteria &amp; Weighting — Mirroring HBL's
+                            Diversification DNA</div>
+                        <div class="wchip"><span class="cn">Strategic Fit</span><span class="cv">25%</span></div>
+                        <div class="wchip"><span class="cn">Capability Leverage</span><span class="cv">20%</span></div>
+                        <div class="wchip"><span class="cn">Market Potential</span><span class="cv">15%</span></div>
+                        <div class="wchip"><span class="cn">Scalability</span><span class="cv">10%</span></div>
+                        <div class="wchip"><span class="cn">Industry / Competitive Attractiveness</span><span
+                                class="cv">10%</span></div>
+                        <div class="wchip"><span class="cn">Policy Alignment</span><span class="cv">10%</span></div>
+                        <div class="wchip"><span class="cn">Implementation Feasibility</span><span class="cv">10%</span>
+                        </div>
+                        <p class="foot-note">Strategic Fit + Capability Leverage carry 45% — HBL wins through
+                            capability, not market growth alone.</p>
+                    </div>
+                    <div class="card a"
+                        style="--d:.38s;padding:26px;display:flex;flex-direction:column;justify-content:center">
+                        <div class="tiny" style="margin-bottom:18px">Final Ranking · 5-Point Weighted Scale · Table 9.9C
+                        </div>
+                        <div class="sbar">
+                            <div class="sbar-top"><span class="nm">Theme C · Biomanufacturing Infrastructure &amp;
+                                    Monitoring</span><span class="rk">Rank #1</span></div>
+                            <div class="track">
+                                <div class="fill" style="--w:94%;--d:.5s"></div>
+                            </div>
+                        </div>
+                        <div class="sbar">
+                            <div class="sbar-top"><span class="nm">Theme A · Laboratory Monitoring &amp;
+                                    Reliability</span><span class="rk" style="color:var(--muted)">Rank #2 · Viable
+                                    secondary</span></div>
+                            <div class="track">
+                                <div class="fill silver" style="--w:80%;--d:.7s"></div>
+                            </div>
+                        </div>
+                        <div class="sbar" style="opacity:.6">
+                            <div class="sbar-top"><span class="nm">Theme B · Compliance &amp; Traceability
+                                    Platforms</span><span class="rk" style="color:var(--faint)">Filtered before final
+                                    model</span></div>
+                            <div class="track">
+                                <div class="fill grey" style="--w:58%;--d:.9s"></div>
+                            </div>
+                        </div>
+                        <div class="rule"></div>
+                        <p class="small"><b style="color:var(--gold-2)">Sensitivity-tested:</b> Theme C remains #1 even
+                            when weights shift toward market potential, policy support or implementation feasibility —
+                            the recommendation is <b style="color:var(--ink)">weight-invariant</b>, and Theme C ranked
+                            first at every prior stage of analysis.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 19 · RECOMMENDATION -->
+        <section class="slide" data-title="The Recommendation">
+            <div class="chapno"><b>19</b> / 24 · DECISION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Final Recommendation · Section 9.10</div>
+                <h2 class="h-serif h-xl a" style="--d:.18s;margin:14px 0 8px;line-height:1.2">Diversify into <span
+                        class="gold it">Biomanufacturing Infrastructure<br>&amp; Monitoring Solutions</span></h2>
+                <p class="lead a" style="--d:.32s;max-width:880px">HBL should position itself not as a biotechnology
+                    product developer, but as an <b style="color:var(--ink)">engineering-led enabler of biotechnology
+                        commercialization</b> — providing the technologies, systems and infrastructure that make biotech
+                    organisations more reliable, scalable and commercially successful.</p>
+                <div class="grid g3 a" style="--d:.46s;margin-top:20px">
+                    <div class="card">
+                        <div class="num-tag">Rationale 01</div>
+                        <h4 style="font-size:15px">Philosophy Alignment</h4>
+                        <p>Technology-gap identification, engineering-intensive solutions, niche markets, high entry
+                            barriers — a continuation of HBL's model, not a departure.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-tag">Rationale 02</div>
+                        <h4 style="font-size:15px">A Real Bottleneck</h4>
+                        <p>Targets the documented lab-to-deployment gap — a persistent industry constraint validated by
+                            BioE3 &amp; the India Bio-Economy Report.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-tag">Rationale 03</div>
+                        <h4 style="font-size:15px">Strong Capability Leverage</h4>
+                        <p>Draws on every core HBL strength: electronics integration, reliability engineering, systems
+                            integration, manufacturing, mission-critical deployments.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-tag">Rationale 04</div>
+                        <h4 style="font-size:15px">Attractive Structure</h4>
+                        <p>Porter-validated: meaningful entry barriers, limited substitutes, moderate rivalry,
+                            manageable buyer &amp; supplier power.</p>
+                    </div>
+                    <div class="card">
+                        <div class="num-tag">Rationale 05</div>
+                        <h4 style="font-size:15px">Ecosystem-Scale Growth</h4>
+                        <p>Demand scales with the entire biotech sector — not one product or therapy area — a wider,
+                            more sustainable trajectory.</p>
+                    </div>
+                    <div class="card"
+                        style="background:linear-gradient(160deg,rgba(201,162,75,.14),rgba(201,162,75,.04));border-color:rgba(201,162,75,.45);display:flex;flex-direction:column;justify-content:center">
+                        <h4 style="font-size:15px;color:var(--gold-2)">Backed by Every Stage</h4>
+                        <p>Top-ranked in gap analysis, capability mapping, screening, commercial validation and the
+                            scoring model — convergent evidence, not a single-framework call.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 20 · ENTRY STRATEGY -->
+        <section class="slide" data-title="Phased Entry Strategy & Roadmap">
+            <div class="chapno"><b>20</b> / 24 · EXECUTION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Recommended Entry Strategy · Section 9.10.4 · Figure 10.4.1</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 6px">Phased Entry — <span
+                        class="gold it">Validate Before Scaling</span></h2>
+                <p class="small a" style="--d:.22s;max-width:920px">A partnership-based, milestone-driven approach:
+                    ecosystem engagement, capability building, pilot validation, then staged commercialization —
+                    minimising execution risk while building credibility.</p>
+                <div class="road">
+                    <div class="rphase a" style="--d:.34s">
+                        <div class="rp-dot"></div>
+                        <div class="rp-n">Phase I</div>
+                        <h5>Capability Consolidation &amp; Pilot Development</h5>
+                        <ul>
+                            <li>Detailed market validation &amp; customer discovery</li>
+                            <li>Partnership identification (DBT, BIRAC, TDB, IISc, CCMB, C-CAMP, Genome Valley)</li>
+                            <li>Prototype development &amp; pilot execution</li>
+                            <li>Targets: incubators, research institutions, pilot facilities, CDMOs, BioE3-supported
+                                projects</li>
+                        </ul>
+                    </div>
+                    <div class="rphase a" style="--d:.5s">
+                        <div class="rp-dot"></div>
+                        <div class="rp-n">Phase II</div>
+                        <h5>Commercial Demonstration Projects</h5>
+                        <ul>
+                            <li>Facility &amp; process monitoring deployments</li>
+                            <li>Reliability &amp; environmental monitoring management</li>
+                            <li>Infrastructure-performance optimisation</li>
+                            <li>Build reference customers &amp; a foothold in the ecosystem</li>
+                        </ul>
+                    </div>
+                    <div class="rphase a" style="--d:.66s">
+                        <div class="rp-dot"></div>
+                        <div class="rp-n">Phase III</div>
+                        <h5>Portfolio Expansion</h5>
+                        <ul>
+                            <li>Integrated monitoring systems &amp; reliability platforms</li>
+                            <li>Commercialization-support infrastructure</li>
+                            <li>Compliance-support technologies</li>
+                            <li>Operational intelligence solutions</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card a"
+                    style="--d:.78s;margin-top:14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+                    <span class="badge b-gold">Execution Logic</span>
+                    <span class="pill"><i></i>Partnership-based capacity building</span><span
+                        class="pill"><i></i>Milestone-linked progression</span><span class="pill"><i></i>Validation
+                        before scaling</span><span class="pill"><i></i>Staged commercialization</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- 21 · RISKS -->
+        <section class="slide" data-title="Strategic Risks & Mitigation">
+            <div class="chapno"><b>21</b> / 24 · EXECUTION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Strategic Risks &amp; Mitigation · Section 9.10.5 · Figure 9.10.1
+                </div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 16px">Risks Are <span class="gold it">Managed,
+                        Not Ignored</span></h2>
+                <div class="grid g2 a" style="--d:.3s">
+                    <div class="card gold-top">
+                        <div class="num-tag">Risk 01</div>
+                        <h4>Technology Adoption Behaviour</h4>
+                        <p>Biotech customers may be cautious in adopting new engineering suppliers in regulated
+                            environments.</p>
+                        <div class="rule" style="margin:12px 0"></div>
+                        <div class="tiny" style="margin-bottom:8px;color:var(--green)">Mitigation</div>
+                        <p>Pilot validation, reference customers and phased proof-of-value before scale — demonstration
+                            projects de-risk adoption.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Risk 02</div>
+                        <h4>Organisational Capability Development</h4>
+                        <p>Building biotech-domain credibility requires new knowledge and ecosystem relationships.</p>
+                        <div class="rule" style="margin:12px 0"></div>
+                        <div class="tiny" style="margin-bottom:8px;color:var(--green)">Mitigation</div>
+                        <p>Partnership-led entry with DBT, BIRAC, IISc, CCMB, C-CAMP, Genome Valley; staged capability
+                            building rather than big-bang investment.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Risk 03</div>
+                        <h4>Competitive Market Dynamics</h4>
+                        <p>Instrumentation, automation and software vendors may converge on the same white spaces.</p>
+                        <div class="rule" style="margin:12px 0"></div>
+                        <div class="tiny" style="margin-bottom:8px;color:var(--green)">Mitigation</div>
+                        <p>Differentiated integrated positioning — engineering + reliability + deployment capability;
+                            entry barriers built through credibility and system-level value.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Risk 04</div>
+                        <h4>Evolving Biotechnology Policy Ecosystem</h4>
+                        <p>Support mechanisms and eligibility criteria may shift as policy matures.</p>
+                        <div class="rule" style="margin:12px 0"></div>
+                        <div class="tiny" style="margin-bottom:8px;color:var(--green)">Mitigation</div>
+                        <p>Continuous policy monitoring; alignment with BioE3 priorities; engage via commercialization
+                            &amp; infrastructure programmes suited to industrial companies.</p>
+                    </div>
+                </div>
+                <div class="card a"
+                    style="--d:.5s;margin-top:14px;display:flex;gap:16px;align-items:center;flex-wrap:wrap">
+                    <span class="badge b-gold">Design Principle</span>
+                    <p class="small" style="flex:1;min-width:280px">The stage-gated roadmap is itself the master
+                        mitigation — <b style="color:var(--ink)">every phase validates before the next phase
+                            invests.</b></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 22 · IMPACT -->
+        <section class="slide" data-title="Expected Impact & Performance Metrics">
+            <div class="chapno"><b>22</b> / 24 · EXECUTION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Expected Outcome &amp; Performance Metrics · Section 10</div>
+                <h2 class="h-serif h-md a" style="--d:.14s;margin:10px 0 14px">Three Levels of <span
+                        class="gold it">Impact</span></h2>
+                <div class="grid g3 a" style="--d:.28s">
+                    <div class="card gold-top">
+                        <div class="num-tag">Impact · HBL</div>
+                        <h4 style="font-size:15px">Strategic Repositioning</h4>
+                        <p>From battery &amp; industrial-electronics company to a technology-gap-driven engineering
+                            organisation entering adjacent deep-tech markets — a diversified company, a
+                            commercialization enabler, a long-horizon innovator.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Impact · Customers</div>
+                        <h4 style="font-size:15px">Operational Assurance</h4>
+                        <p>Greater operational continuity, process visibility, environmental control, traceability and
+                            reduced failure risk in regulated environments — performance guaranteed at pilot and
+                            production scale.</p>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Impact · Ecosystem</div>
+                        <h4 style="font-size:15px">Closing the Gap</h4>
+                        <p>Bridging scientific discovery and industrial application — directly aligned with BioE3's
+                            biomanufacturing, Bio-foundries and commercialization-infrastructure priorities.</p>
+                    </div>
+                </div>
+                <div class="grid g2" style="margin-top:14px">
+                    <div class="card a" style="--d:.42s">
+                        <div class="tiny" style="margin-bottom:11px">Quantitative Direction · Section 10.2 (Planning
+                            Estimates, Not Audited Forecasts)</div>
+                        <ul class="check">
+                            <li><b>New revenue stream</b> emerging through pilots → demonstrations → portfolio scale-up
+                            </li>
+                            <li><b>Pilot &amp; demonstration pipeline</b> built with reference customers</li>
+                            <li><b>Utilisation of existing</b> manufacturing &amp; electronics capability</li>
+                            <li><b>Patient horizon:</b> HBL's average conception-to-profit is ~15 years — phased, not
+                                aggressive</li>
+                        </ul>
+                    </div>
+                    <div class="card a" style="--d:.52s">
+                        <div class="tiny" style="margin-bottom:11px">Suggested KPIs · Section 10.5</div>
+                        <div class="kpi-grid">
+                            <div class="kpi"><i></i>Ecosystem partnerships formed</div>
+                            <div class="kpi"><i></i>Pilots executed &amp; validated</div>
+                            <div class="kpi"><i></i>Demonstration projects won</div>
+                            <div class="kpi"><i></i>Reference customers secured</div>
+                            <div class="kpi"><i></i>Capability milestones met</div>
+                            <div class="kpi"><i></i>Portfolio breadth achieved</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 23 · LEARNINGS -->
+        <section class="slide" data-title="Key Learnings">
+            <div class="chapno"><b>23</b> / 24 · REFLECTION</div>
+            <div class="inner">
+                <div class="kicker a" style="--d:.05s">Key Learnings · Section 11</div>
+                <h2 class="h-serif h-lg a" style="--d:.15s;margin:12px 0 16px">What the Engagement <span
+                        class="gold it">Taught Me</span></h2>
+                <div class="grid g3 a" style="--d:.3s">
+                    <div class="card gold-top">
+                        <div class="num-tag">Strategic</div>
+                        <h4 style="font-size:15px">On Choosing Markets</h4>
+                        <ul class="check" style="margin-top:8px">
+                            <li>Market attractiveness alone is <b>never enough</b> — capability fit decides value
+                                creation</li>
+                            <li>Commercialization bottlenecks matter <b>as much as scientific innovation</b></li>
+                            <li>HBL's capability base is far more <b>transferable</b> than it first appears</li>
+                            <li>Policy support accelerates entry but <b>never replaces capability</b></li>
+                            <li><b>Strategy is exclusion</b> — saying no to appealing-but-wrong opportunities</li>
+                        </ul>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Analytical</div>
+                        <h4 style="font-size:15px">On Rigour</h4>
+                        <ul class="check" style="margin-top:8px">
+                            <li>Evidence hierarchy: policy → annual reports → ecosystem screening → capability mapping →
+                                evaluation</li>
+                            <li><b>Multi-stage filtering</b> makes conclusions harder to challenge</li>
+                            <li><b>Rationale over scores</b> — every rating must explain why</li>
+                        </ul>
+                    </div>
+                    <div class="card gold-top">
+                        <div class="num-tag">Professional</div>
+                        <h4 style="font-size:15px">On Consulting</h4>
+                        <ul class="check" style="margin-top:8px">
+                            <li>Translating raw research into <b>management-ready recommendations</b></li>
+                            <li>Communicating complex ideas <b>simply and decisively</b></li>
+                            <li>Thinking like a <b>strategy consultant</b> — define, eliminate, compare, defend</li>
+                            <li>Seeing HBL as a <b>strategic organism</b> with a distinct identity &amp; DNA</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="card a" style="--d:.5s;margin-top:14px;padding:22px;text-align:center">
+                    <p class="quote">“The best strategic opportunities sit quietly at the intersection of <span
+                            class="hl">market need, policy support and organisational capability</span> — often
+                        overlooked.”</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 24 · THANK YOU -->
+        <section class="slide" data-title="Thank You">
+            <div class="orbit" style="width:520px;height:520px;top:-170px;left:-150px"></div>
+            <div class="orbit" style="width:400px;height:400px;bottom:-140px;right:-120px"></div>
+            <div class="inner">
+                <div class="title-wrap">
+                    <div class="crest a" style="--d:.05s"><span>❖</span></div>
+                    <p class="quote a" style="--d:.2s;max-width:820px;margin:0 auto">“Chasing all the good opportunities
+                        does not make a good strategy. It is constructed by consciously seeking where the organisation
+                        has strength, the market has need, and technology offers <span class="hl">differentiation over
+                            time</span>.”</p>
+                    <div class="rule a" style="--d:.35s;max-width:220px;margin-left:auto;margin-right:auto"></div>
+                    <h2 class="h-serif h-lg a" style="--d:.45s">Thank <span class="gold it">You</span></h2>
+                    <p class="lead a" style="--d:.55s;margin-top:10px">Devaansh Gupta</p>
+                    <div class="title-meta a" style="--d:.65s">
+                        <span>MBA Digital Transformation · SVKM's NMIMS Mumbai</span>
+                        <span>HBL Engineering Limited · Summer Internship 2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- HUD -->
+    <div class="hud">
+        <div class="brand">Devaansh Gupta <b>·</b> HBL Engineering <b>·</b> SI Report 2026</div>
+        <div class="counter"><b id="curN">01</b> &nbsp;/&nbsp; <span id="totN">24</span></div>
+        <div class="nav">
+            <button class="menu-btn" id="menuBtn">☰ &nbsp;Index</button>
+            <button class="hbtn" id="prevBtn" aria-label="Previous">‹</button>
+            <button class="hbtn" id="nextBtn" aria-label="Next">›</button>
+        </div>
+    </div>
+
+    <!-- INDEX OVERLAY -->
+    <div class="overlay" id="overlay">
+        <button class="idx-close" id="idxClose">✕</button>
+        <div class="idx">
+            <h3>Presentation Index</h3>
+            <div id="idxList"></div>
+        </div>
+    </div>
+
+    <script>
+        const slides = [...document.querySelectorAll('.slide')];
+        const total = slides.length;
+        document.getElementById('totN').textContent = String(total).padStart(2, '0');
+        let cur = 0; const seen = new Set([0]);
+        const pbar = document.getElementById('pbar'), curN = document.getElementById('curN');
+        function update() {
+            pbar.style.width = ((cur + 1) / total * 100) + '%';
+            curN.textContent = String(cur + 1).padStart(2, '0');
+        }
+        function go(n) {
+            n = Math.max(0, Math.min(total - 1, n));
+            if (n === cur) return;
+            slides[cur].classList.remove('active');
+            cur = n;
+            const s = slides[cur];
+            s.classList.add('active');
+            const inn = s.querySelector('.inner'); if (inn) inn.scrollTop = 0;
+            if (!seen.has(cur)) {seen.add(cur); runCounters(s);}
+            update();
+        }
+        function runCounters(scope) {
+            scope.querySelectorAll('.num[data-target]').forEach(el => {
+                const t = +el.dataset.target, dur = 1400, st = performance.now();
+                (function tick(now) {
+                    const p = Math.min(1, (now - st) / dur), e = 1 - Math.pow(1 - p, 3);
+                    el.textContent = Math.round(t * e);
+                    if (p < 1) requestAnimationFrame(tick);
+                })(st);
+            });
+        }
+        document.getElementById('nextBtn').onclick = () => go(cur + 1);
+        document.getElementById('prevBtn').onclick = () => go(cur - 1);
+        document.addEventListener('keydown', e => {
+            if (document.getElementById('overlay').classList.contains('open')) {
+                if (e.key === 'Escape') document.getElementById('overlay').classList.remove('open'); return;
+            }
+            if (['ArrowRight', 'PageDown', ' '].includes(e.key)) {e.preventDefault(); go(cur + 1);}
+            else if (['ArrowLeft', 'PageUp'].includes(e.key)) {e.preventDefault(); go(cur - 1);}
+            else if (e.key === 'Home') go(0);
+            else if (e.key === 'End') go(total - 1);
+        });
+        let tx = 0;
+        document.addEventListener('touchstart', e => tx = e.touches[0].clientX, {passive: true});
+        document.addEventListener('touchend', e => {
+            const dx = e.changedTouches[0].clientX - tx;
+            if (Math.abs(dx) > 60) dx < 0 ? go(cur + 1) : go(cur - 1);
+        }, {passive: true});
+        document.getElementById('wfReplay').onclick = () => {
+            const s = document.querySelector('[data-title*="Live Process"]');
+            s.classList.remove('active'); void s.offsetWidth; s.classList.add('active');
+        };
+        const idxList = document.getElementById('idxList'), overlay = document.getElementById('overlay');
+        const SECT = ['Cover', 'Context', 'Context', 'Context', 'Process', 'Process', 'Analysis', 'Analysis', 'Analysis', 'Analysis', 'Analysis', 'Capability', 'Screening', 'Screening', 'Validation', 'Validation', 'Validation', 'Decision', 'Decision', 'Execution', 'Execution', 'Execution', 'Reflection', 'Close'];
+        slides.forEach((s, i) => {
+            const d = document.createElement('div'); d.className = 'idx-item';
+            d.innerHTML = `<span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t">${s.dataset.title}</span><span class="s">${SECT[i] || ''}</span>`;
+            d.onclick = () => {overlay.classList.remove('open'); go(i);};
+            idxList.appendChild(d);
+        });
+        document.getElementById('menuBtn').onclick = () => overlay.classList.add('open');
+        document.getElementById('idxClose').onclick = () => overlay.classList.remove('open');
+        overlay.addEventListener('click', e => {if (e.target === overlay) overlay.classList.remove('open');});
+        update();
+    </script>
+</body>
+
+</html>
